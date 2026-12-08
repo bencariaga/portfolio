@@ -1,5 +1,7 @@
 ---
 import { credentials, education, leadership } from '../data/portfolio';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="education" class="space-y-10">
@@ -28,12 +30,22 @@ import { credentials, education, leadership } from '../data/portfolio';
                     </span>
                 </div>
 
-                <h3 class="mt-4 font-display text-xl font-bold text-white">
-                    {education.degree}
-                </h3>
-                <p class="mt-1 text-sm font-medium text-purple-300">
-                    {education.institution}
-                </p>
+                <div class="mt-4 flex items-start gap-4">
+                    <img
+                        src={`${baseUrl}/images/benhur-cariaga-graduation-portrait.png`}
+                        alt="Benhur L. Cariaga graduation portrait"
+                        class="h-20 w-20 shrink-0 rounded-xl border border-cyan-400/30 object-cover"
+                        loading="lazy"
+                    />
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">
+                            {education.degree}
+                        </h3>
+                        <p class="mt-1 text-sm font-medium text-purple-300">
+                            {education.institution}
+                        </p>
+                    </div>
+                </div>
 
                 <ul class="mt-4 space-y-2 text-sm text-slate-300">
                     {

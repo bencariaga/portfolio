@@ -14,6 +14,8 @@ export interface Interest {
     subtitle: string;
     description: string;
     iconClass: string;
+    imageSrc?: string;
+    imageAlt?: string;
 }
 
 export interface ProjectLink {
@@ -162,8 +164,8 @@ export const featuredProjects: Project[] = [
             'Focusing on clean information architecture for navigating interconnected story elements.',
         ],
         techStack: ['Laravel', 'PHP', 'Livewire', 'Tailwind CSS', 'Alpine.js'],
-        imageSrc: '/images/novelist.png',
-        imageAlt: 'Novel Book Maker creative writing workspace preview',
+        imageSrc: '/images/novel-book-maker.png',
+        imageAlt: 'Novel Book Maker dashboard screenshot',
         links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/novel-book-maker', icon: 'fa-brands fa-github' }],
     },
     {
@@ -322,6 +324,8 @@ export const secondaryInterests: Interest[] = [
         subtitle: 'Technical Exploration',
         description: 'Exploring memory layout, hardware efficiency, and how software operates beneath the surface using Rust, C, and C++.',
         iconClass: 'fa-solid fa-microchip',
+        imageSrc: '/images/information-technologist.png',
+        imageAlt: 'Information technologist illustration representing systems exploration',
     },
     {
         title: 'Cybersecurity & Application Security',
@@ -331,14 +335,18 @@ export const secondaryInterests: Interest[] = [
     },
     {
         title: 'Music Production & Audio Software',
-        subtitle: 'Creative Pursuit',
-        description: 'Composing electronic music, remixes, mashups, and DJing—and exploring audio interface design through Needle DAW.',
+        subtitle: 'Creative & Technical Interest',
+        description: 'Listening to favorite tracks from the mid-2010s, experimenting with amateur remixes and mashups, and learning Audacity since 2019—inspiring my Needle DAW interface exploration.',
         iconClass: 'fa-solid fa-wave-square',
+        imageSrc: '/images/disc-jockey.png',
+        imageAlt: 'Disc jockey illustration representing music production and audio software',
     },
     {
         title: 'Creative Writing & Novel Development',
-        subtitle: 'Creative Pursuit',
-        description: 'Writing poetry, song lyrics, short stories, and novels—connecting storytelling with software design through Novel Book Maker.',
+        subtitle: 'Literary & Creative Interest',
+        description: 'Reading literary works and writing poems, short stories, and novels through independent study—connecting storytelling with structured worldbuilding in Novel Book Maker.',
         iconClass: 'fa-solid fa-feather-pointed',
+        imageSrc: '/images/novelist.png',
+        imageAlt: 'Novelist illustration representing creative writing and worldbuilding',
     },
 ];
