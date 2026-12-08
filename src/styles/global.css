@@ -66,46 +66,43 @@
 }
 
 @theme {
-    --color-wash: #f8fafc;
-    --color-wash-dark: #0f172a;
-    --color-surface-light: #ffffff;
-    --color-surface-dark: #1e293b;
-    --color-surface-muted-light: #f1f5f9;
-    --color-surface-muted-dark: #151f32;
-    --color-brand: #0284c7;
-    --color-brand-hover: #0369a1;
-    --color-brand-dark: #38bdf8;
-    --color-brand-dark-hover: #7dd3fc;
-    --color-border-light: rgba(15, 23, 42, 0.08);
-    --color-border-dark: rgba(255, 255, 255, 0.08);
-    --color-text-light: #0f172a;
-    --color-text-dark: #f8fafc;
-    --color-text-muted-light: #475569;
-    --color-text-muted-dark: #94a3b8;
+    --color-space-950: #050814;
+    --color-space-900: #0b1026;
+    --color-space-800: #111836;
+    --color-space-700: #1a234a;
+    --color-neon-cyan: #22d3ee;
+    --color-neon-magenta: #ec4899;
+    --color-neon-purple: #a855f7;
+    --color-neon-blue: #3b82f6;
 
     --font-display: 'Optimistic Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-text: 'Optimistic Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Custom Base Rules */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
 }
 
 body {
     font-family: var(--font-text);
-    background-color: var(--color-wash);
-    color: var(--color-text-light);
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+    background-color: var(--color-space-950);
+    color: #e2e8f0;
+    overflow-x: hidden;
 }
 
-html.dark body {
-    background-color: var(--color-wash-dark);
-    color: var(--color-text-dark);
+h1,
+h2,
+h3,
+h4,
+.font-display {
+    font-family: var(--font-display);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
 }
 
 /* Accessible visible focus states */
@@ -113,56 +110,58 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-neon-cyan);
     outline-offset: 3px;
 }
 
-html.dark a:focus-visible,
-html.dark button:focus-visible,
-html.dark input:focus-visible,
-html.dark select:focus-visible {
-    outline-color: var(--color-brand-dark);
+/* Subtle static starfield */
+.starfield-bg {
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(34, 211, 238, 0.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 46% 14%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 31%, rgba(236, 72, 153, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 73%, rgba(168, 85, 247, 0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 54% 68%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 81%, rgba(34, 211, 238, 0.6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 57%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+    background-size: 550px 550px;
 }
 
-/* Respect user motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+/* Restrained synthwave perspective grid */
+.synth-grid {
+    background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Astronaut gentle float */
+@keyframes astronaut-float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
     }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+.animate-astronaut {
+    animation: astronaut-float 6s ease-in-out infinite;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--color-wash);
-}
-
-html.dark ::-webkit-scrollbar-track {
-    background: var(--color-wash-dark);
-}
-
-::-webkit-scrollbar-thumb {
-    background: rgba(2, 132, 199, 0.35);
-    border-radius: 5px;
-}
-
-html.dark ::-webkit-scrollbar-thumb {
-    background: rgba(56, 189, 248, 0.35);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(2, 132, 199, 0.7);
-}
-
-html.dark ::-webkit-scrollbar-thumb:hover {
-    background: rgba(56, 189, 248, 0.7);
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .animate-astronaut {
+        animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }

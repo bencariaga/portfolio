@@ -2,26 +2,40 @@
 import { secondaryInterests } from '../data/portfolio';
 ---
 
-<section id="interests" aria-labelledby="interests-heading" class="scroll-mt-24 space-y-8">
-    <div class="space-y-2 text-center sm:text-left">
-        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-            <span class="h-2 w-2 rounded-full bg-slate-400"></span>
-            <span>Broader Intellectual Pursuits</span>
-        </div>
-        <h2 id="interests-heading" class="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">Secondary Interests & Creative Pursuits</h2>
-        <p class="max-w-3xl text-sm text-slate-600 dark:text-slate-300">Other computing interests and creative pursuits I explore outside my main web development work.</p>
+<section id="interests" class="space-y-10">
+    <div class="space-y-3 border-b border-purple-500/20 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300">
+            // 04. Beyond Core Web Dev
+        </p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Secondary Interests &amp; Creative Pursuits
+        </h2>
+        <p class="max-w-2xl text-base text-slate-300">
+            Technical explorations and creative outlets that complement my primary focus on full-stack web development.
+        </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-6 sm:grid-cols-2">
         {
             secondaryInterests.map((interest) => (
-                <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div class="space-y-2">
-                        <span class="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-bold tracking-wider text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-300">{interest.subtitle}</span>
-                        <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">{interest.title}</h3>
-                        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{interest.description}</p>
+                <article class="rounded-2xl border border-purple-500/20 bg-space-900/65 p-6 backdrop-blur-sm transition-colors hover:border-fuchsia-400/40">
+                    <div class="flex items-start gap-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/30 bg-space-800 text-fuchsia-300">
+                            <i class={interest.iconClass} aria-hidden="true" />
+                        </span>
+                        <div class="space-y-1.5">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+                                {interest.subtitle}
+                            </span>
+                            <h3 class="font-display text-lg font-bold text-white">
+                                {interest.title}
+                            </h3>
+                            <p class="text-sm leading-relaxed text-slate-300">
+                                {interest.description}
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </article>
             ))
         }
     </div>

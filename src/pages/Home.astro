@@ -9,17 +9,23 @@ import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 ---
 
-<div class="min-h-screen bg-slate-50 text-slate-800 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-    <Navbar />
+<div class="relative min-h-screen bg-space-950 text-slate-200">
+    <!-- Atmospheric space background -->
+    <div class="pointer-events-none fixed inset-0 z-0 starfield-bg opacity-65" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.1),transparent_50%)]" aria-hidden="true"></div>
 
-    <main id="main-content" class="mx-auto max-w-7xl space-y-24 px-4 py-8 sm:space-y-32 sm:px-6 lg:px-8">
-        <Hero />
-        <Projects />
-        <Skills />
-        <Education />
-        <Interests />
-        <Contact />
-    </main>
+    <div class="relative z-10">
+        <Navbar />
 
-    <Footer />
+        <main id="main-content" class="mx-auto max-w-6xl space-y-24 px-4 py-8 sm:space-y-32 sm:px-6 lg:px-8">
+            <Hero />
+            <Projects />
+            <Skills />
+            <Education />
+            <Interests />
+            <Contact />
+        </main>
+
+        <Footer />
+    </div>
 </div>

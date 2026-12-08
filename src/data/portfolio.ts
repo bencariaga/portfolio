@@ -13,6 +13,7 @@ export interface Interest {
     title: string;
     subtitle: string;
     description: string;
+    iconClass: string;
 }
 
 export interface ProjectLink {
@@ -23,8 +24,11 @@ export interface ProjectLink {
 
 export interface Project {
     id: string;
+    number: string;
     title: string;
     tagline: string;
+    status: string;
+    problem: string;
     description: string;
     role: string;
     contributions: string[];
@@ -37,13 +41,13 @@ export interface Project {
 
 export interface SkillItem {
     name: string;
-    badge?: string;
     highlight?: boolean;
 }
 
 export interface SkillGroup {
     category: string;
     description: string;
+    iconClass: string;
     skills: SkillItem[];
 }
 
@@ -51,9 +55,8 @@ export interface EducationItem {
     degree: string;
     institution: string;
     period: string;
-    status: string;
     location: string;
-    highlights?: string[];
+    highlights: string[];
 }
 
 export interface CredentialItem {
@@ -64,12 +67,19 @@ export interface CredentialItem {
     description?: string;
 }
 
+export interface LeadershipItem {
+    role: string;
+    organization: string;
+    period: string;
+    description: string;
+}
+
 export const navLinks: NavLink[] = [
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Education', href: '#education' },
-    { name: 'Secondary Interests', href: '#interests' },
+    { name: 'Interests', href: '#interests' },
     { name: 'Contact', href: '#contact' },
 ];
 
@@ -89,77 +99,171 @@ export const socialLinks: SocialLink[] = [
         href: 'mailto:bencariaga13@gmail.com',
         iconClass: 'fa-solid fa-envelope',
     },
-    {
-        name: 'Facebook',
-        href: 'https://www.facebook.com/blc.423',
-        iconClass: 'fa-brands fa-facebook',
-    },
 ];
 
 export const featuredProjects: Project[] = [
     {
         id: 'htcgsc-gorms',
+        number: '01',
         title: 'HTCGSC Guidance Office Records Management System',
-        tagline: 'Student Guidance Records & Workflow System',
-        description: 'A centralized web application for the Guidance and Testing Center (GTC) at Holy Trinity College of General Santos City. Replaces physical paper filing with secure digital records and role-based staff access.',
+        tagline: 'Digital Student Guidance Records & Workflow Platform',
+        status: 'Deployed · Restricted Institutional Access',
+        problem: 'Manual paper filing at the Guidance and Testing Center made retrieving student records, tracking referrals, and coordinating appointments slow and error-prone.',
+        description:
+            'A centralized web application built for the Guidance and Testing Center (GTC) of Holy Trinity College of General Santos City to digitize student guidance records, referrals, and appointment scheduling.',
         role: 'Full-Stack Developer',
-        contributions: ['Designed PostgreSQL database tables to store student guidance files, counseling case notes, and testing records.', 'Implemented login authentication with one-time password (OTP) verification for secure administrative access.', 'Created responsive web screens using Laravel Livewire, Alpine.js, and Tailwind CSS so staff can save and update records without full page reloads.', 'Configured automated testing and deployment pipelines to Render with a managed PostgreSQL database.'],
+        contributions: [
+            'Designed PostgreSQL database schemas for student guidance files, referrals, counseling notes, and appointment schedules.',
+            'Implemented role-based administrative access with one-time password (OTP) login verification.',
+            'Built responsive, reactive interfaces using Laravel Livewire, Alpine.js, and Tailwind CSS without full page reloads.',
+            'Configured automated testing and cloud deployment on Render with a managed PostgreSQL database.',
+        ],
         techStack: ['Laravel', 'Livewire', 'PHP', 'PostgreSQL', 'Tailwind CSS', 'Alpine.js', 'Render'],
         imageSrc: '/images/htcgsc-gorms.png',
-        imageAlt: 'Screenshot of HTCGSC Guidance Office Records Management System dashboard',
-        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/htcgsc-gorms', icon: 'fa-brands fa-github' }],
-        confidentialNotice: 'Its scope is restricted to authorized school staff to protect student records and institutional database.',
+        imageAlt: 'HTCGSC Guidance Office Records Management System dashboard interface',
+        links: [{ text: 'Repository', href: 'https://github.com/bencariaga/htcgsc-gorms', icon: 'fa-brands fa-github' }],
+        confidentialNotice: 'Access to sensitive student records is restricted to authorized school personnel.',
     },
     {
         id: 'amping-mamans',
+        number: '02',
         title: 'AMPING Medical Assistance Monitoring and Notification System',
-        tagline: 'Municipal Medical Assistance Tracker & Notifications',
-        description: 'A database web application built for the Auxiliaries and Medical Program for Individuals and Needy Generals (AMPING) in General Santos City. Helps staff process assistance requests and notify residents about their application status.',
+        tagline: 'Municipal Medical Assistance Tracking & Applicant Notifications',
+        status: 'Academic / Institutional · Private Data',
+        problem: 'Processing medical assistance applications manually created bottlenecks in tracking document requirements, categorizing aid, and updating applicants on their status.',
+        description:
+            'A database-driven web application developed for the Auxiliaries and Medical Program for Individuals and Needy Generals (AMPING) in General Santos City to streamline applicant recordkeeping and status notifications.',
         role: 'Full-Stack Developer',
-        contributions: ['Created database tables and CRUD operations to register applicants, track medical assistance categories, and keep audit histories.', 'Built an administrative review screen where staff can search, evaluate, and update application progress across review stages.', 'Added automated notification logic to inform applicants when their documents are approved or need additional requirements.', 'Designed responsive, mobile-friendly forms and dashboards with Bootstrap and JavaScript connected to Laravel Blade templates.'],
+        contributions: [
+            'Built MySQL database tables and CRUD workflows to register applicants, manage assistance categories, and track review stages.',
+            'Created an administrative review interface for searching, evaluating, and updating application statuses.',
+            'Implemented applicant notification workflows to communicate approvals and missing requirements.',
+            'Developed responsive forms and dashboards using Laravel Blade, Bootstrap, and JavaScript.',
+        ],
         techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
         imageSrc: '/images/amping-mamans.png',
-        imageAlt: 'Screenshot of AMPING Medical Assistance Monitoring and Notification System interface',
-        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/amping-mamans', icon: 'fa-brands fa-github' }],
-        confidentialNotice: 'Applicant data are kept private to protect citizen medical information and comply with privacy regulations.',
+        imageAlt: 'AMPING Medical Assistance Monitoring and Notification System interface',
+        links: [{ text: 'Repository', href: 'https://github.com/bencariaga/amping-mamans', icon: 'fa-brands fa-github' }],
+        confidentialNotice: 'Applicant records are kept private to protect citizen medical information.',
+    },
+    {
+        id: 'novel-book-maker',
+        number: '03',
+        title: 'Novel Book Maker',
+        tagline: 'Novel-Writing & Fictional-Universe Management Application',
+        status: 'Personal Project · In Development',
+        problem: 'Long-form fiction writers often juggle scattered documents for chapters, character sheets, and worldbuilding lore without unified relational structure.',
+        description:
+            'A personal software project exploring structured novel-writing and fictional-universe management—organizing novels, chapters, characters, and worldbuilding notes in one Laravel-powered workspace.',
+        role: 'Creator & Developer',
+        contributions: [
+            'Modeling relational schemas for multi-novel projects, chapters, character profiles, and lore entries.',
+            'Developing an editorial workflow using Laravel and the TALL Stack (Tailwind CSS, Alpine.js, Livewire).',
+            'Focusing on clean information architecture for navigating interconnected story elements.',
+        ],
+        techStack: ['Laravel', 'PHP', 'Livewire', 'Tailwind CSS', 'Alpine.js'],
+        imageSrc: '/images/novelist.png',
+        imageAlt: 'Novel Book Maker creative writing workspace preview',
+        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/novel-book-maker', icon: 'fa-brands fa-github' }],
+    },
+    {
+        id: 'needle-daw',
+        number: '04',
+        title: 'Needle DAW',
+        tagline: 'Exploratory Digital Audio Workstation Interface',
+        status: 'Personal Project · Exploratory',
+        problem: 'Many full-featured DAWs present dense, visually overwhelming interfaces that create friction for quick beat-making, arrangement, and audio editing.',
+        description:
+            'An exploratory audio workstation project inspired by Audacity, investigating cleaner DAW interface design, component architecture, and potential Rust/Tauri desktop integration.',
+        role: 'Creator & Developer',
+        contributions: [
+            'Prototyping a modular, readable workstation UI using React, TypeScript, and Tailwind CSS.',
+            'Setting up end-to-end interface verification with Playwright.',
+            'Exploring future desktop audio processing integration with Rust and Tauri.',
+        ],
+        techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Playwright', 'Rust / Tauri (Planned)'],
+        imageSrc: '/images/needle-daw.png',
+        imageAlt: 'Needle DAW audio workstation interface prototype',
+        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/needle-daw', icon: 'fa-brands fa-github' }],
     },
 ];
 
 export const skillGroups: SkillGroup[] = [
     {
         category: 'Backend Development',
-        description: 'Server-side application logic, database integrations, and web services.',
-        skills: [{ name: 'PHP', highlight: true }, { name: 'Laravel', highlight: true }, { name: 'Livewire (TALL Stack)', highlight: true }, { name: 'Node.js' }, { name: 'Composer' }, { name: 'RESTful APIs' }, { name: 'Role-Based Authentication & OTP Workflows' }],
+        description: 'Server-side application logic, relational data handling, and web services.',
+        iconClass: 'fa-solid fa-server',
+        skills: [
+            { name: 'PHP', highlight: true },
+            { name: 'Laravel', highlight: true },
+            { name: 'Livewire', highlight: true },
+            { name: 'Node.js' },
+            { name: 'Composer' },
+            { name: 'RESTful APIs' },
+        ],
     },
     {
         category: 'Frontend Development',
         description: 'Responsive, accessible user interfaces for desktop and mobile browsers.',
-        skills: [{ name: 'HTML5 (Semantic)' }, { name: 'CSS3 / Modern CSS' }, { name: 'JavaScript (ES6+)' }, { name: 'Tailwind CSS', highlight: true }, { name: 'Alpine.js', highlight: true }, { name: 'Bootstrap' }, { name: 'Astro' }],
+        iconClass: 'fa-solid fa-code',
+        skills: [
+            { name: 'HTML5' },
+            { name: 'CSS3' },
+            { name: 'JavaScript' },
+            { name: 'Tailwind CSS', highlight: true },
+            { name: 'Alpine.js', highlight: true },
+            { name: 'Bootstrap' },
+            { name: 'Astro' },
+        ],
     },
     {
         category: 'Databases & Data Modeling',
-        description: 'Relational database architecture, queries, indexing, and migrations.',
-        skills: [{ name: 'MySQL', highlight: true }, { name: 'PostgreSQL', highlight: true }, { name: 'Eloquent ORM' }, { name: 'Database Migrations & Seeding' }, { name: 'SQL Query Optimization' }],
+        description: 'Relational database design, migrations, and structured queries.',
+        iconClass: 'fa-solid fa-database',
+        skills: [
+            { name: 'MySQL', highlight: true },
+            { name: 'PostgreSQL', highlight: true },
+            { name: 'Eloquent ORM' },
+            { name: 'Migrations & Seeding' },
+            { name: 'SQL & Relational Design' },
+        ],
     },
     {
-        category: 'Dev Tools & Hosting',
-        description: 'Version control, dependency management, and cloud deployments.',
-        skills: [{ name: 'Git & GitHub', highlight: true }, { name: 'NPM' }, { name: 'Render' }, { name: 'GitHub Pages' }, { name: 'Docker (Basics)' }, { name: 'Nginx (Basics)' }],
+        category: 'Tools & Deployment',
+        description: 'Version control, package management, and cloud hosting.',
+        iconClass: 'fa-solid fa-terminal',
+        skills: [
+            { name: 'Git & GitHub', highlight: true },
+            { name: 'NPM' },
+            { name: 'Render' },
+            { name: 'GitHub Pages' },
+            { name: 'Docker (Basics)' },
+            { name: 'Nginx (Basics)' },
+        ],
     },
     {
-        category: 'Software Engineering Practices',
-        description: 'Practices for building reliable, maintainable web applications.',
-        skills: [{ name: 'CRUD Workflows' }, { name: 'Modular Architecture' }, { name: 'Automated Testing (PHPUnit / Pest)' }, { name: 'Systematic Debugging' }, { name: 'Web Accessibility (WCAG 2.2 AA)' }],
+        category: 'Engineering Practices',
+        description: 'Workflows and habits for reliable, maintainable software.',
+        iconClass: 'fa-solid fa-shield-halved',
+        skills: [
+            { name: 'CRUD Workflows' },
+            { name: 'Modular Code Organization' },
+            { name: 'Role-Based Auth & OTP' },
+            { name: 'PHPUnit & Pest' },
+            { name: 'Systematic Debugging' },
+            { name: 'Web Accessibility' },
+        ],
     },
 ];
 
 export const secondarySkills = [
-    { name: 'Rust', note: 'Systems programming and desktop utility development' },
-    { name: 'Python', note: 'Scripting and task automation' },
-    { name: 'C / C++', note: 'Foundational computer science and memory management' },
-    { name: 'TypeScript', note: 'Type-safe frontend and Node development' },
-    { name: 'React.js', note: 'Component-based user interface foundations' },
-    { name: 'Cybersecurity Practices', note: 'Web application defense and secure coding' },
+    { name: 'Rust', note: 'Systems programming & desktop exploration' },
+    { name: 'Python', note: 'Scripting & automation' },
+    { name: 'C / C++', note: 'Memory layout & CS fundamentals' },
+    { name: 'TypeScript', note: 'Type-safe frontend development' },
+    { name: 'React.js', note: 'Component-based UI prototyping' },
+    { name: 'Playwright', note: 'End-to-end browser testing' },
+    { name: 'Application Security', note: 'Secure auth & input validation' },
 ];
 
 export const education: EducationItem = {
@@ -167,8 +271,18 @@ export const education: EducationItem = {
     institution: 'Holy Trinity College of General Santos City',
     location: 'General Santos City, Philippines',
     period: '2022 – 2026',
-    status: 'In Progress | Class of 2026',
-    highlights: ['Coursework in database systems, software engineering, and full-stack web development.', 'Created real-world web applications for municipal assistance and student recordkeeping.', 'Participated in regional IT conferences and college research symposiums.'],
+    highlights: [
+        'Focused on database systems, software engineering, and full-stack web development.',
+        'Built practical web applications for institutional recordkeeping and municipal assistance workflows.',
+        'Participated in regional IT conventions and college research symposiums.',
+    ],
+};
+
+export const leadership: LeadershipItem = {
+    role: 'First-Year Representative',
+    organization: 'CETE Department, Holy Trinity College of General Santos City',
+    period: 'Academic Year 2022–2023',
+    description: 'Served as a student representative facilitating communication between first-year students and department faculty.',
 };
 
 export const credentials: CredentialItem[] = [
@@ -177,50 +291,54 @@ export const credentials: CredentialItem[] = [
         issuer: 'Technical Education and Skills Development Authority (TESDA)',
         date: 'September 2024',
         type: 'Certification',
-        description: 'Philippine national certification covering computer assembly, operating system setup, network cabling, and hardware maintenance.',
+        description: 'National certification covering computer assembly, OS configuration, network cabling, and hardware maintenance.',
     },
     {
         title: 'Tech Symposium',
         issuer: 'Holy Trinity College of General Santos City',
         date: 'May 2024',
         type: 'Symposium',
-        description: 'Live demonstration of computer system and application projects.',
+        description: 'Presented and demonstrated student-built software systems.',
     },
     {
         title: '11th PSITS Regional Convention',
         issuer: 'Philippine Society of Information Technology Students Region 12',
         date: 'April 2023',
         type: 'Convention',
-        description: 'Regional conference on technology trends and emerging technologies.',
+        description: 'Regional convention on current software and IT industry practices.',
     },
     {
         title: 'Cybercrime Awareness Seminar',
-        issuer: 'PNP Anti-Cybercrime Group (ACG PRO 12)',
+        issuer: 'PNP Anti-Cybercrime Group (PRO 12)',
         date: 'March 2023',
         type: 'Seminar',
-        description: 'Seminar on digital security best practices and cyber threat protection.',
+        description: 'Seminar on digital security awareness and cyber threat prevention.',
     },
 ];
 
 export const secondaryInterests: Interest[] = [
     {
-        title: 'Low-Level Programming and Systems',
-        subtitle: 'Exploration',
-        description: 'Studying memory layout, hardware efficiency, and performance with languages like Rust and C/C++ to better understand how computer systems work under the hood.',
+        title: 'Systems Programming & Low-Level Computing',
+        subtitle: 'Technical Exploration',
+        description: 'Exploring memory layout, hardware efficiency, and how software operates beneath the surface using Rust, C, and C++.',
+        iconClass: 'fa-solid fa-microchip',
     },
     {
-        title: 'Cybersecurity and Application Hardening',
-        subtitle: 'Exploration',
-        description: 'Learning defensive security practices, secure authentication, and input validation to keep web applications safe against common vulnerabilities.',
+        title: 'Cybersecurity & Application Security',
+        subtitle: 'Technical Exploration',
+        description: 'Studying secure authentication, input validation, and defensive programming to protect web applications against common vulnerabilities.',
+        iconClass: 'fa-solid fa-lock',
     },
     {
-        title: 'Audio Software, Production and DJing',
+        title: 'Music Production & Audio Software',
         subtitle: 'Creative Pursuit',
-        description: 'Studying digital audio workstation (DAW) interfaces to design simpler music production tools, alongside composing electronic music.',
+        description: 'Composing electronic music, remixes, mashups, and DJing—and exploring audio interface design through Needle DAW.',
+        iconClass: 'fa-solid fa-wave-square',
     },
     {
-        title: 'Writing Poems, Songs, Short Stories, and Novels',
+        title: 'Creative Writing & Novel Development',
         subtitle: 'Creative Pursuit',
-        description: 'Writing lyrics and long-form fiction. A creative practice that helps improve structured communication, focus, and empathy.',
+        description: 'Writing poetry, song lyrics, short stories, and novels—connecting storytelling with software design through Novel Book Maker.',
+        iconClass: 'fa-solid fa-feather-pointed',
     },
 ];

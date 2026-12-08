@@ -1,84 +1,134 @@
 ---
-import { Image } from 'astro:assets';
 import { featuredProjects } from '../data/portfolio';
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '') || '';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="scroll-mt-24 space-y-10">
-    <div class="space-y-3 text-center sm:text-left">
-        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-sky-600 uppercase dark:text-sky-400">
-            <span class="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-            <span>Real-World Workflows</span>
-        </div>
-        <h2 id="projects-heading" class="font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl dark:text-white">Featured Projects</h2>
-        <p class="max-w-3xl text-base text-slate-600 dark:text-slate-300">Database applications solving practical recordkeeping and status-tracking challenges.</p>
+<section id="projects" class="space-y-10">
+    <div class="space-y-3 border-b border-purple-500/20 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300">
+            // 01. Selected Work
+        </p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Featured Projects
+        </h2>
+        <p class="max-w-2xl text-base text-slate-300">
+            Practical web applications and personal software projects demonstrating full-stack PHP/Laravel development, relational database design, and interface exploration.
+        </p>
     </div>
 
-    <div class="space-y-10">
+    <div class="space-y-12">
         {
-            featuredProjects.map((proj, idx) => (
-                <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-                    <div class="grid grid-cols-1 gap-8 p-6 lg:grid-cols-12 lg:gap-8 lg:p-8">
-                        <div class="flex flex-col justify-between space-y-6 lg:col-span-7">
-                            <div class="space-y-4">
-                                <div>
-                                    <span class="text-xs font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-400">
-                                        Project 0{idx + 1} &middot; {proj.tagline}
-                                    </span>
-                                    <h3 class="font-display mt-1 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">{proj.title}</h3>
-                                </div>
-
-                                <p class="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">{proj.description}</p>
-
-                                <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800/80 dark:bg-slate-800/50">
-                                    <h4 class="text-xs font-bold tracking-wider text-slate-700 uppercase dark:text-slate-300">My Key Contributions</h4>
-                                    <ul class="mt-3 space-y-2 text-xs text-slate-600 sm:text-sm dark:text-slate-300">
-                                        {proj.contributions.map((item) => (
-                                            <li class="flex items-start gap-2.5">
-                                                <i class="fa-solid fa-check mt-1 text-sm text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <div>
-                                    <h4 class="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">Verified Tech Stack</h4>
-                                    <div class="mt-2 flex flex-wrap gap-2">
-                                        {proj.techStack.map((tech) => (
-                                            <span class="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">{tech}</span>
-                                        ))}
+            featuredProjects.map((project, index) => {
+                const isReversed = index % 2 === 1;
+                return (
+                    <article class="group relative overflow-hidden rounded-2xl border border-purple-500/20 bg-space-900/70 p-6 backdrop-blur-sm transition-colors hover:border-cyan-400/40 sm:p-8">
+                        <div class="grid items-start gap-8 lg:grid-cols-12">
+                            <!-- Project Visual / Browser Frame -->
+                            <div class={`lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}`}>
+                                <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-space-950 shadow-lg">
+                                    <div class="flex items-center justify-between border-b border-slate-800 bg-space-900 px-3.5 py-2">
+                                        <div class="flex items-center gap-1.5" aria-hidden="true">
+                                            <span class="h-2.5 w-2.5 rounded-full bg-fuchsia-500/70"></span>
+                                            <span class="h-2.5 w-2.5 rounded-full bg-purple-400/70"></span>
+                                            <span class="h-2.5 w-2.5 rounded-full bg-cyan-400/70"></span>
+                                        </div>
+                                        <span class="font-mono text-[11px] text-slate-400">
+                                            {project.id}
+                                        </span>
+                                    </div>
+                                    <div class="aspect-video w-full overflow-hidden bg-space-950">
+                                        <img
+                                            src={`${baseUrl}${project.imageSrc}`}
+                                            alt={project.imageAlt}
+                                            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                                            loading="lazy"
+                                        />
                                     </div>
                                 </div>
+                            </div>
 
-                                {proj.confidentialNotice && (
-                                    <p class="flex items-start gap-2 text-xs leading-relaxed text-slate-500 italic dark:text-slate-400">
-                                        <i class="fa-solid fa-shield-halved mt-0.5 text-sm text-slate-400" aria-hidden="true" />
-                                        <span>{proj.confidentialNotice}</span>
+                            <!-- Project Details -->
+                            <div class={`space-y-4 lg:col-span-6 ${isReversed ? 'lg:order-1' : ''}`}>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="font-mono text-xs font-bold text-cyan-300">
+                                        PROJECT {project.number}
+                                    </span>
+                                    <span class="text-slate-600" aria-hidden="true">·</span>
+                                    <span class="rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-2.5 py-0.5 font-mono text-[11px] text-fuchsia-300">
+                                        {project.status}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-display text-2xl font-bold text-white">
+                                        {project.title}
+                                    </h3>
+                                    <p class="mt-1 text-sm font-medium text-purple-300">
+                                        {project.tagline}
                                     </p>
-                                )}
-                            </div>
+                                </div>
 
-                            <div class="flex flex-wrap items-center gap-3 pt-2">
-                                {proj.links.map((link) => (
-                                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50 hover:text-sky-600 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-sky-400" aria-label={`${link.text} for ${proj.title} (opens in a new tab)`}>
-                                        {link.icon && <i class={`${link.icon} text-sm`} aria-hidden="true" />}
-                                        <span>{link.text}</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400" aria-hidden="true" />
-                                    </a>
-                                ))}
+                                <p class="text-sm leading-relaxed text-slate-300">
+                                    {project.description}
+                                </p>
+
+                                <div class="rounded-lg border border-slate-800 bg-space-950/70 p-3.5 text-xs leading-relaxed text-slate-300">
+                                    <span class="font-mono font-semibold uppercase tracking-wider text-cyan-300">Problem: </span>
+                                    {project.problem}
+                                </div>
+
+                                <ul class="space-y-1.5 text-sm text-slate-300">
+                                    {
+                                        project.contributions.map((item) => (
+                                            <li class="flex items-start gap-2.5">
+                                                <i class="fa-solid fa-angle-right mt-1 text-xs text-cyan-400" aria-hidden="true"></i>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))
+                                    }
+                                </ul>
+
+                                {
+                                    project.confidentialNotice && (
+                                        <p class="flex items-start gap-2 text-xs text-amber-300/90">
+                                            <i class="fa-solid fa-shield-halved mt-0.5 shrink-0" aria-hidden="true"></i>
+                                            <span>{project.confidentialNotice}</span>
+                                        </p>
+                                    )
+                                }
+
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    {
+                                        project.techStack.map((tech) => (
+                                            <span class="rounded-md border border-cyan-500/20 bg-space-800/90 px-2.5 py-1 font-mono text-xs text-cyan-200">
+                                                {tech}
+                                            </span>
+                                        ))
+                                    }
+                                </div>
+
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    {
+                                        project.links.map((link) => (
+                                            <a
+                                                href={link.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-space-800 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-300 hover:bg-cyan-500/15 hover:text-white"
+                                            >
+                                                {link.icon && <i class={link.icon} aria-hidden="true" />}
+                                                <span>{link.text}</span>
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                            </a>
+                                        ))
+                                    }
+                                </div>
                             </div>
                         </div>
-
-                        <div class="flex flex-col justify-center lg:col-span-5">
-                            <div class="aspect-video w-full overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 shadow-inner transition-transform group-hover:scale-[1.01] dark:border-slate-700/80 dark:bg-slate-800">
-                                <img src={`${baseUrl}${proj.imageSrc}`} alt={proj.imageAlt} width="1280" height="720" class="h-full w-full object-cover" loading="lazy" style="aspect-ratio: 16 / 9;" />
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            ))
+                    </article>
+                );
+            })
         }
     </div>
 </section>

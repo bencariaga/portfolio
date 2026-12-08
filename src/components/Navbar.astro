@@ -1,135 +1,99 @@
 ---
-import { navLinks } from '../data/portfolio';
+import { navLinks, socialLinks } from '../data/portfolio';
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '') || '';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<!-- Announcement banner -->
-<aside aria-label="Availability Status" class="bg-sky-700 px-4 py-2 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
-    <div class="mx-auto flex max-w-7xl items-center justify-center gap-2">
-        <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
-        <span class="whitespace-nowrap">Open to entry-level and junior full-stack web developer opportunities.</span>
-    </div>
-</aside>
-
-<!-- Navigation Header -->
-<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-colors dark:border-slate-800 dark:bg-slate-900/90">
-    <nav aria-label="Main Navigation" class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <!-- Logo / Wordmark -->
-        <a href={`${baseUrl}/#about`} class="group mx-auto flex items-center gap-2 focus:outline-none md:mx-0">
-            <span class="font-display text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
-                BENHUR <span class="text-sky-600 dark:text-sky-400">CARIAGA</span>
+<header class="sticky top-0 z-40 border-b border-cyan-500/15 bg-space-950/80 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href={`${baseUrl}/`} class="group flex items-center gap-2.5 text-sm font-semibold tracking-wider text-slate-100">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/40 bg-space-800 font-mono text-xs font-bold text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.2)] transition-colors group-hover:border-cyan-300 group-hover:text-white">
+                BC
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-slate-300 transition-colors group-hover:text-cyan-300">
+                benhur.cariaga
             </span>
         </a>
 
-        <!-- Desktop Nav Links -->
-        <ul class="hidden items-center gap-1 text-sm font-medium md:flex">
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
             {
                 navLinks.map((link) => (
-                    <li>
-                        <a href={link.href} class="rounded-md px-3 py-2 text-slate-700 transition-colors hover:bg-slate-100 hover:text-sky-600 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-sky-400">
-                            {link.name}
-                        </a>
-                    </li>
+                    <a
+                        href={link.href}
+                        class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300"
+                    >
+                        {link.name}
+                    </a>
                 ))
             }
-        </ul>
+        </nav>
 
-        <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
-        <div class="hidden items-center gap-2 sm:gap-3 md:flex">
-            <!-- Theme Toggle Button -->
-            <button type="button" id="theme-toggle" class="invisible flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-all hover:bg-slate-50 hover:text-sky-600 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-sky-400" aria-label="Switch between light and dark theme" title="Toggle theme">
-                <!-- Sun Icon (shown in dark mode) -->
-                <i class="fa-solid fa-sun hidden text-lg text-amber-400 dark:block" aria-hidden="true"></i>
-                <!-- Moon Icon (shown in light mode) -->
-                <i class="fa-solid fa-moon block text-lg text-slate-600 dark:hidden" aria-hidden="true"></i>
-                <span class="sr-only">Toggle theme</span>
-            </button>
+        <!-- Desktop Socials + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+            <div class="hidden items-center gap-2 sm:flex">
+                {
+                    socialLinks.map((social) => (
+                        <a
+                            href={social.href}
+                            target={social.href.startsWith('http') ? '_blank' : undefined}
+                            rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                            aria-label={social.name}
+                            class="flex h-8 w-8 items-center justify-center rounded-md border border-slate-700/70 bg-space-900/70 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+                        >
+                            <i class={social.iconClass} aria-hidden="true" />
+                        </a>
+                    ))
+                }
+            </div>
 
-            <!-- Mobile Menu Toggle Button -->
-            <button type="button" id="mobile-menu-btn" class="invisible flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none md:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open mobile navigation menu">
-                <i id="menu-icon-open" class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-                <i id="menu-icon-close" class="fa-solid fa-xmark hidden text-xl" aria-hidden="true"></i>
+            <button
+                id="mobile-menu-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Toggle navigation menu"
+                class="flex h-9 w-9 items-center justify-center rounded-md border border-slate-700/80 bg-space-900 text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-300 md:hidden"
+            >
+                <i class="fa-solid fa-bars text-sm" aria-hidden="true"></i>
             </button>
         </div>
-    </nav>
+    </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden border-b border-slate-200 bg-white px-4 pt-2 pb-6 md:hidden dark:border-slate-800 dark:bg-slate-900" aria-label="Mobile Navigation">
-        <ul class="flex flex-col space-y-1">
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-cyan-500/15 bg-space-950/95 px-4 py-4 md:hidden">
+        <nav aria-label="Mobile" class="flex flex-col space-y-2">
             {
                 navLinks.map((link) => (
-                    <li>
-                        <a href={link.href} class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-sky-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-sky-400">
-                            {link.name}
-                        </a>
-                    </li>
+                    <a
+                        href={link.href}
+                        class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-space-800 hover:text-cyan-300"
+                    >
+                        {link.name}
+                    </a>
                 ))
             }
-        </ul>
+        </nav>
     </div>
 </header>
 
-<script>
-    // Theme toggle functionality with safe storage access and system preference fallback
-    const themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            try {
-                if (isDark) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            } catch (e) {
-                // If localStorage is unavailable or blocked, toggle class safely
-                document.documentElement.classList.toggle('dark');
-            }
-        });
-    }
+<script is:inline>
+    (function () {
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
 
-    // Accessible Mobile Menu Drawer
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    const openIcon = document.getElementById('menu-icon-open');
-    const closeIcon = document.getElementById('menu-icon-close');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-    if (mobileBtn && mobileNav && openIcon && closeIcon) {
-        const toggleMenu = (open?: boolean) => {
-            const shouldOpen = open !== undefined ? open : mobileNav.classList.contains('hidden');
-
-            if (shouldOpen) {
-                mobileNav.classList.remove('hidden');
-                openIcon.classList.add('hidden');
-                closeIcon.classList.remove('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'true');
-                mobileBtn.setAttribute('aria-label', 'Close mobile navigation menu');
-            } else {
-                mobileNav.classList.add('hidden');
-                openIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-                mobileBtn.setAttribute('aria-label', 'Open mobile navigation menu');
-            }
-        };
-
-        mobileBtn.addEventListener('click', () => toggleMenu());
-
-        // Close menu when clicking any mobile anchor link
-        mobileLinks.forEach((link) => {
-            link.addEventListener('click', () => toggleMenu(false));
+        btn.addEventListener('click', () => {
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            menu.classList.toggle('hidden');
         });
 
-        // Close menu on Escape key press
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
-                toggleMenu(false);
-                mobileBtn.focus();
-            }
+        menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                btn.setAttribute('aria-expanded', 'false');
+                menu.classList.add('hidden');
+            });
         });
-    }
+    })();
 </script>

@@ -6,13 +6,16 @@ interface Props {
     description?: string;
 }
 
-const { title = 'Benhur L. Cariaga | Junior Full-Stack Web Developer (PHP / Laravel / TALL Stack)', description = 'Portfolio of Benhur L. Cariaga, a Junior Full-Stack Web Developer specializing in PHP, Laravel, PostgreSQL, MySQL, Livewire, and modern web applications based in General Santos City, Philippines.' } = Astro.props;
+const {
+    title = 'Benhur L. Cariaga | Junior Full-Stack Web Developer (PHP / Laravel / TALL Stack)',
+    description = 'Portfolio of Benhur L. Cariaga, a Junior Full-Stack Web Developer specializing in PHP, Laravel, PostgreSQL, MySQL, and Livewire based in General Santos City, Philippines.',
+} = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,27 +38,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         <meta property="og:image" content={`${baseUrl}/images/benhur-cariaga.png`} />
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-        <script is:inline>
-            // Inline theme check to prevent flash of wrong theme
-            (function () {
-                try {
-                    const storedTheme = localStorage.getItem('theme');
-                    if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                        document.documentElement.classList.add('dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                    }
-                } catch (e) {
-                    console.error('Theme detection error:', e);
-                }
-            })();
-        </script>
     </head>
 
-    <body class="bg-wash text-slate-800 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <body class="bg-space-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         <!-- Skip link for keyboard accessibility -->
-        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none"> Skip to main content </a>
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-cyan-500 focus:px-4 focus:py-2 focus:font-medium focus:text-slate-950 focus:shadow-lg focus:outline-none">
+            Skip to main content
+        </a>
         <slot />
     </body>
 </html>
