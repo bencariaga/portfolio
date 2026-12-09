@@ -44,6 +44,7 @@ export interface Project {
 export interface SkillItem {
     name: string;
     highlight?: boolean;
+    iconUrl?: string;
 }
 
 export interface SkillGroup {
@@ -166,7 +167,7 @@ export const featuredProjects: Project[] = [
         techStack: ['Laravel', 'PHP', 'Livewire', 'Tailwind CSS', 'Alpine.js'],
         imageSrc: '/images/novel-book-maker.png',
         imageAlt: 'Novel Book Maker dashboard screenshot',
-        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/novel-book-maker', icon: 'fa-brands fa-github' }],
+        links: [{ text: 'Repository', href: 'https://github.com/bencariaga/novel-book-maker', icon: 'fa-brands fa-github' }],
     },
     {
         id: 'needle-daw',
@@ -186,7 +187,7 @@ export const featuredProjects: Project[] = [
         techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Playwright', 'Rust / Tauri (Planned)'],
         imageSrc: '/images/needle-daw.png',
         imageAlt: 'Needle DAW audio workstation interface prototype',
-        links: [{ text: 'Source Code', href: 'https://github.com/bencariaga/needle-daw', icon: 'fa-brands fa-github' }],
+        links: [{ text: 'Repository', href: 'https://github.com/bencariaga/needle-daw', icon: 'fa-brands fa-github' }],
     },
 ];
 
@@ -196,11 +197,11 @@ export const skillGroups: SkillGroup[] = [
         description: 'Server-side application logic, relational data handling, and web services.',
         iconClass: 'fa-solid fa-server',
         skills: [
-            { name: 'PHP', highlight: true },
-            { name: 'Laravel', highlight: true },
-            { name: 'Livewire', highlight: true },
-            { name: 'Node.js' },
-            { name: 'Composer' },
+            { name: 'PHP', highlight: true, iconUrl: 'https://api.iconify.design/logos:php.svg' },
+            { name: 'Laravel', highlight: true, iconUrl: 'https://api.iconify.design/logos:laravel.svg' },
+            { name: 'Livewire', highlight: true, iconUrl: 'https://api.iconify.design/simple-icons:livewire.svg?color=%23fb70a9' },
+            { name: 'Node.js', iconUrl: 'https://api.iconify.design/logos:nodejs-icon.svg' },
+            { name: 'Composer', iconUrl: 'https://api.iconify.design/logos:composer.svg' },
             { name: 'RESTful APIs' },
         ],
     },
@@ -209,13 +210,13 @@ export const skillGroups: SkillGroup[] = [
         description: 'Responsive, accessible user interfaces for desktop and mobile browsers.',
         iconClass: 'fa-solid fa-code',
         skills: [
-            { name: 'HTML5' },
-            { name: 'CSS3' },
-            { name: 'JavaScript' },
-            { name: 'Tailwind CSS', highlight: true },
-            { name: 'Alpine.js', highlight: true },
-            { name: 'Bootstrap' },
-            { name: 'Astro' },
+            { name: 'HTML5', iconUrl: 'https://api.iconify.design/logos:html-5.svg' },
+            { name: 'CSS3', iconUrl: 'https://api.iconify.design/logos:css-3.svg' },
+            { name: 'JavaScript', iconUrl: 'https://api.iconify.design/logos:javascript.svg' },
+            { name: 'Tailwind CSS', highlight: true, iconUrl: 'https://api.iconify.design/logos:tailwindcss-icon.svg' },
+            { name: 'Alpine.js', highlight: true, iconUrl: 'https://api.iconify.design/simple-icons:alpinedotjs.svg?color=%238bc0d0' },
+            { name: 'Bootstrap', iconUrl: 'https://api.iconify.design/logos:bootstrap.svg' },
+            { name: 'Astro', iconUrl: 'https://api.iconify.design/logos:astro-icon.svg' },
         ],
     },
     {
@@ -223,8 +224,8 @@ export const skillGroups: SkillGroup[] = [
         description: 'Relational database design, migrations, and structured queries.',
         iconClass: 'fa-solid fa-database',
         skills: [
-            { name: 'MySQL', highlight: true },
-            { name: 'PostgreSQL', highlight: true },
+            { name: 'MySQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:mysql-icon.svg' },
+            { name: 'PostgreSQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:postgresql.svg' },
             { name: 'Eloquent ORM' },
             { name: 'Migrations & Seeding' },
             { name: 'SQL & Relational Design' },
@@ -235,12 +236,12 @@ export const skillGroups: SkillGroup[] = [
         description: 'Version control, package management, and cloud hosting.',
         iconClass: 'fa-solid fa-terminal',
         skills: [
-            { name: 'Git & GitHub', highlight: true },
-            { name: 'NPM' },
-            { name: 'Render' },
-            { name: 'GitHub Pages' },
-            { name: 'Docker (Basics)' },
-            { name: 'Nginx (Basics)' },
+            { name: 'Git & GitHub', highlight: true, iconUrl: 'https://api.iconify.design/logos:git-icon.svg' },
+            { name: 'NPM', iconUrl: 'https://api.iconify.design/logos:npm-icon.svg' },
+            { name: 'Render', iconUrl: 'https://api.iconify.design/simple-icons:render.svg?color=%23ffffff' },
+            { name: 'GitHub Pages', iconUrl: 'https://api.iconify.design/simple-icons:githubpages.svg?color=%2322d3ee' },
+            { name: 'Docker (Basics)', iconUrl: 'https://api.iconify.design/logos:docker-icon.svg' },
+            { name: 'Nginx (Basics)', iconUrl: 'https://api.iconify.design/logos:nginx.svg' },
         ],
     },
     {
@@ -251,7 +252,7 @@ export const skillGroups: SkillGroup[] = [
             { name: 'CRUD Workflows' },
             { name: 'Modular Code Organization' },
             { name: 'Role-Based Auth & OTP' },
-            { name: 'PHPUnit & Pest' },
+            { name: 'PHPUnit & Pest', iconUrl: 'https://api.iconify.design/simple-icons:pestphp.svg?color=%23f472b6' },
             { name: 'Systematic Debugging' },
             { name: 'Web Accessibility' },
         ],
@@ -259,12 +260,12 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const secondarySkills = [
-    { name: 'Rust', note: 'Systems programming & desktop exploration' },
-    { name: 'Python', note: 'Scripting & automation' },
-    { name: 'C / C++', note: 'Memory layout & CS fundamentals' },
-    { name: 'TypeScript', note: 'Type-safe frontend development' },
-    { name: 'React.js', note: 'Component-based UI prototyping' },
-    { name: 'Playwright', note: 'End-to-end browser testing' },
+    { name: 'Rust', note: 'Systems programming & desktop exploration', iconUrl: 'https://api.iconify.design/logos:rust.svg' },
+    { name: 'Python', note: 'Scripting & automation', iconUrl: 'https://api.iconify.design/logos:python.svg' },
+    { name: 'C / C++', note: 'Memory layout & CS fundamentals', iconUrl: 'https://api.iconify.design/logos:c-plusplus.svg' },
+    { name: 'TypeScript', note: 'Type-safe frontend development', iconUrl: 'https://api.iconify.design/logos:typescript-icon.svg' },
+    { name: 'React.js', note: 'Component-based UI prototyping', iconUrl: 'https://api.iconify.design/logos:react.svg' },
+    { name: 'Playwright', note: 'End-to-end browser testing', iconUrl: 'https://api.iconify.design/logos:playwright.svg' },
     { name: 'Application Security', note: 'Secure auth & input validation' },
 ];
 
@@ -332,6 +333,8 @@ export const secondaryInterests: Interest[] = [
         subtitle: 'Technical Exploration',
         description: 'Studying secure authentication, input validation, and defensive programming to protect web applications against common vulnerabilities.',
         iconClass: 'fa-solid fa-lock',
+        imageSrc: '/images/cybersecurity-expert.png',
+        imageAlt: 'Cybersecurity and application security illustration',
     },
     {
         title: 'Music Production & Audio Software',
