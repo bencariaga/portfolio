@@ -38,7 +38,6 @@ export interface Project {
     imageSrc: string;
     imageAlt: string;
     links: ProjectLink[];
-    confidentialNotice?: string;
 }
 
 export interface SkillItem {
@@ -58,7 +57,7 @@ export interface EducationItem {
     degree: string;
     institution: string;
     period: string;
-    location: string;
+    education: string;
     highlights: string[];
 }
 
@@ -112,20 +111,13 @@ export const featuredProjects: Project[] = [
         tagline: 'Digital Student Guidance Records & Workflow Platform',
         status: 'Deployed · Restricted Institutional Access',
         problem: 'Manual paper filing at the Guidance and Testing Center made retrieving student records, tracking referrals, and coordinating appointments slow and error-prone.',
-        description:
-            'A centralized web application built for the Guidance and Testing Center (GTC) of Holy Trinity College of General Santos City to digitize student guidance records, referrals, and appointment scheduling.',
+        description: 'A centralized web application built for the Guidance and Testing Center (GTC) of Holy Trinity College of General Santos City to digitize student guidance records, referrals, and appointment scheduling.',
         role: 'Full-Stack Developer',
-        contributions: [
-            'Designed PostgreSQL database schemas for student guidance files, referrals, counseling notes, and appointment schedules.',
-            'Implemented role-based administrative access with one-time password (OTP) login verification.',
-            'Built responsive, reactive interfaces using Laravel Livewire, Alpine.js, and Tailwind CSS without full page reloads.',
-            'Configured automated testing and cloud deployment on Render with a managed PostgreSQL database.',
-        ],
+        contributions: ['Designed PostgreSQL database schemas for student guidance files, referrals, counseling notes, and appointment schedules.', 'Implemented role-based administrative access with one-time password (OTP) login verification.', 'Built responsive, reactive interfaces using Laravel Livewire, Alpine.js, and Tailwind CSS without full page reloads.', 'Configured automated testing and cloud deployment on Render with a managed PostgreSQL database.'],
         techStack: ['Laravel', 'Livewire', 'Alpine.js', 'Tailwind CSS', 'PostgreSQL', 'Render'],
         imageSrc: '/images/htcgsc-gorms.png',
         imageAlt: 'HTCGSC Guidance Office Records Management System dashboard interface',
         links: [{ text: 'Repository', href: 'https://github.com/bencariaga/htcgsc-gorms', icon: 'fa-brands fa-github' }],
-        confidentialNotice: 'Access to sensitive student records is restricted to authorized school personnel.',
     },
     {
         id: 'amping-mamans',
@@ -134,20 +126,13 @@ export const featuredProjects: Project[] = [
         tagline: 'Municipal Medical Assistance Tracking & Applicant Notifications',
         status: 'Academic / Institutional · Private Data',
         problem: 'Processing medical assistance applications manually created bottlenecks in tracking document requirements, categorizing aid, and updating applicants on their status.',
-        description:
-            'A database-driven web application developed for the Auxiliaries and Medical Program for Individuals and Needy Generals (AMPING) in General Santos City to streamline applicant recordkeeping and status notifications.',
+        description: 'A database-driven web application developed for the Auxiliaries and Medical Program for Individuals and Needy Generals (AMPING) in General Santos City to streamline applicant recordkeeping and status notifications.',
         role: 'Full-Stack Developer',
-        contributions: [
-            'Built MySQL database tables and CRUD workflows to register applicants, manage assistance categories, and track review stages.',
-            'Created an administrative review interface for searching, evaluating, and updating application statuses.',
-            'Implemented applicant notification workflows to communicate approvals and missing requirements.',
-            'Developed responsive forms and dashboards using Laravel Blade, Bootstrap, and JavaScript.',
-        ],
+        contributions: ['Built MySQL database tables and CRUD workflows to register applicants, manage assistance categories, and track review stages.', 'Created an administrative review interface for searching, evaluating, and updating application statuses.', 'Implemented applicant notification workflows to communicate approvals and missing requirements.', 'Developed responsive forms and dashboards using Laravel Blade, Bootstrap, and JavaScript.'],
         techStack: ['Laravel', 'JavaScript', 'Bootstrap', 'MySQL'],
         imageSrc: '/images/amping-mamans.png',
         imageAlt: 'AMPING Medical Assistance Monitoring and Notification System interface',
         links: [{ text: 'Repository', href: 'https://github.com/bencariaga/amping-mamans', icon: 'fa-brands fa-github' }],
-        confidentialNotice: 'Applicant records are kept private to protect citizen medical information.',
     },
     {
         id: 'novel-book-maker',
@@ -156,14 +141,9 @@ export const featuredProjects: Project[] = [
         tagline: 'Novel-Writing & Fictional-Universe Management Application',
         status: 'Personal Project · In Development',
         problem: 'Long-form fiction writers often juggle scattered documents for chapters, character sheets, and worldbuilding lore without unified relational structure.',
-        description:
-            'A personal software project exploring structured novel-writing and fictional-universe management—organizing novels, chapters, characters, and worldbuilding notes in one Laravel-powered workspace.',
+        description: 'A personal software project exploring structured novel-writing and fictional-universe management—organizing novels, chapters, characters, and worldbuilding notes in one Laravel-powered workspace.',
         role: 'Creator & Developer',
-        contributions: [
-            'Modeling relational schemas for multi-novel projects, chapters, character profiles, and lore entries.',
-            'Developing an editorial workflow using Laravel and the TALL Stack (Tailwind CSS, Alpine.js, Livewire).',
-            'Focusing on clean information architecture for navigating interconnected story elements.',
-        ],
+        contributions: ['Modeling relational schemas for multi-novel projects, chapters, character profiles, and lore entries.', 'Developing an editorial workflow using Laravel and the TALL Stack (Tailwind CSS, Alpine.js, Livewire).', 'Focusing on clean information architecture for navigating interconnected story elements.'],
         techStack: ['Laravel', 'Livewire', 'Alpine.js', 'Tailwind CSS'],
         imageSrc: '/images/novel-book-maker.png',
         imageAlt: 'Novel Book Maker dashboard screenshot',
@@ -176,14 +156,9 @@ export const featuredProjects: Project[] = [
         tagline: 'Exploratory Digital Audio Workstation Interface',
         status: 'Personal Project · Exploratory',
         problem: 'Many full-featured DAWs present dense, visually overwhelming interfaces that create friction for quick beat-making, arrangement, and audio editing.',
-        description:
-            'An exploratory audio workstation project inspired by Audacity, investigating cleaner DAW interface design, component architecture, and potential Rust/Tauri desktop integration.',
+        description: 'An exploratory audio workstation project inspired by Audacity, investigating cleaner DAW interface design, component architecture, and potential Rust/Tauri desktop integration.',
         role: 'Creator & Developer',
-        contributions: [
-            'Prototyping a modular, readable workstation UI using React, TypeScript, and Tailwind CSS.',
-            'Setting up end-to-end interface verification with Playwright.',
-            'Exploring future desktop audio processing integration with Rust and Tauri.',
-        ],
+        contributions: ['Prototyping a modular, readable workstation UI using React, TypeScript, and Tailwind CSS.', 'Setting up end-to-end interface verification with Playwright.', 'Exploring future desktop audio processing integration with Rust and Tauri.'],
         techStack: ['TypeScript', 'Tailwind CSS', 'React', 'Tauri'],
         imageSrc: '/images/needle-daw.png',
         imageAlt: 'Needle DAW audio workstation interface prototype',
@@ -196,14 +171,7 @@ export const skillGroups: SkillGroup[] = [
         category: 'Backend Development',
         description: 'Server-side application logic, relational data handling, and web services.',
         iconClass: 'fa-solid fa-server',
-        skills: [
-            { name: 'PHP', highlight: true, iconUrl: 'https://api.iconify.design/logos:php.svg' },
-            { name: 'Laravel', highlight: true, iconUrl: 'https://api.iconify.design/logos:laravel.svg' },
-            { name: 'Livewire', highlight: true, iconUrl: 'https://api.iconify.design/simple-icons:livewire.svg?color=%23fb70a9' },
-            { name: 'Node.js', iconUrl: 'https://api.iconify.design/logos:nodejs-icon.svg' },
-            { name: 'Composer', iconUrl: 'https://api.iconify.design/logos:composer.svg' },
-            { name: 'RESTful APIs' },
-        ],
+        skills: [{ name: 'PHP', highlight: true, iconUrl: 'https://api.iconify.design/logos:php.svg' }, { name: 'Laravel', highlight: true, iconUrl: 'https://api.iconify.design/logos:laravel.svg' }, { name: 'Livewire', highlight: true, iconUrl: 'https://api.iconify.design/simple-icons:livewire.svg?color=%23fb70a9' }, { name: 'Node.js', iconUrl: 'https://api.iconify.design/logos:nodejs-icon.svg' }, { name: 'Composer', iconUrl: 'https://api.iconify.design/logos:composer.svg' }, { name: 'RESTful APIs' }],
     },
     {
         category: 'Frontend Development',
@@ -223,13 +191,7 @@ export const skillGroups: SkillGroup[] = [
         category: 'Databases & Data Modeling',
         description: 'Relational database design, migrations, and structured queries.',
         iconClass: 'fa-solid fa-database',
-        skills: [
-            { name: 'MySQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:mysql-icon.svg' },
-            { name: 'PostgreSQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:postgresql.svg' },
-            { name: 'Eloquent ORM' },
-            { name: 'Migrations & Seeding' },
-            { name: 'SQL & Relational Design' },
-        ],
+        skills: [{ name: 'MySQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:mysql-icon.svg' }, { name: 'PostgreSQL', highlight: true, iconUrl: 'https://api.iconify.design/logos:postgresql.svg' }, { name: 'Eloquent ORM' }, { name: 'Migrations & Seeding' }, { name: 'SQL & Relational Design' }],
     },
     {
         category: 'Tools & Deployment',
@@ -248,14 +210,7 @@ export const skillGroups: SkillGroup[] = [
         category: 'Engineering Practices',
         description: 'Workflows and habits for reliable, maintainable software.',
         iconClass: 'fa-solid fa-shield-halved',
-        skills: [
-            { name: 'CRUD Workflows' },
-            { name: 'Modular Code Organization' },
-            { name: 'Role-Based Auth & OTP' },
-            { name: 'PHPUnit & Pest', iconUrl: 'https://api.iconify.design/simple-icons:pestphp.svg?color=%23f472b6' },
-            { name: 'Systematic Debugging' },
-            { name: 'Web Accessibility' },
-        ],
+        skills: [{ name: 'CRUD Workflows' }, { name: 'Modular Code Organization' }, { name: 'Role-Based Auth & OTP' }, { name: 'PHPUnit & Pest', iconUrl: 'https://api.iconify.design/simple-icons:pestphp.svg?color=%23f472b6' }, { name: 'Systematic Debugging' }, { name: 'Web Accessibility' }],
     },
 ];
 
@@ -272,19 +227,15 @@ export const secondarySkills = [
 export const education: EducationItem = {
     degree: 'Bachelor of Science in Information Technology',
     institution: 'Holy Trinity College of General Santos City',
-    location: 'General Santos City, Philippines',
-    period: '2022 – 2026',
-    highlights: [
-        'Focused on database systems, software engineering, and full-stack web development.',
-        'Built practical web applications for institutional recordkeeping and municipal assistance workflows.',
-        'Participated in regional IT conventions and college research symposiums.',
-    ],
+    education: 'Education',
+    period: 'School Year 2022–2026',
+    highlights: ['Focused on database systems, software engineering, and full-stack web development.', 'Built practical web applications for institutional recordkeeping and municipal assistance workflows.', 'Participated in regional IT conventions and college research symposiums.'],
 };
 
 export const leadership: LeadershipItem = {
     role: 'First-Year Representative',
     organization: 'CETE Department, Holy Trinity College of General Santos City',
-    period: 'Academic Year 2022–2023',
+    period: 'School Year 2022–2023',
     description: 'Served as a student representative facilitating communication between first-year students and department faculty.',
 };
 
@@ -440,33 +391,33 @@ export const techStackItems: TechStackItem[] = [
 
 export const secondaryInterests: Interest[] = [
     {
-        title: 'Systems Programming & Low-Level Computing',
+        title: 'Systems Programming',
         subtitle: 'Technical Exploration',
-        description: 'Exploring memory layout, hardware efficiency, and how software operates beneath the surface using Rust, C, and C++.',
+        description: 'Exploring memory layout, hardware efficiency, and how software operates beneath the surface.',
         iconClass: 'fa-solid fa-microchip',
         imageSrc: '/images/information-technologist.png',
         imageAlt: 'Information technologist illustration representing systems exploration',
     },
     {
-        title: 'Cybersecurity & Application Security',
+        title: 'Cybersecurity',
         subtitle: 'Technical Exploration',
-        description: 'Studying secure authentication, input validation, and defensive programming to protect web applications against common vulnerabilities.',
+        description: 'Studying secure authentication, input validation, and defensive programming to protect systems against cyberattacks.',
         iconClass: 'fa-solid fa-lock',
         imageSrc: '/images/cybersecurity-expert.png',
         imageAlt: 'Cybersecurity and application security illustration',
     },
     {
-        title: 'Music Production & Audio Software',
+        title: 'Music Production',
         subtitle: 'Creative & Technical Interest',
-        description: 'Listening to favorite tracks from the mid-2010s, experimenting with amateur remixes and mashups, and learning Audacity since 2019—inspiring my Needle DAW interface exploration.',
+        description: 'Listening to favorite tracks from the mid-2010s, experimenting with amateur remixes and mashups, and learning Audacity since 2019, inspiring me to develop the Needle DAW.',
         iconClass: 'fa-solid fa-wave-square',
         imageSrc: '/images/disc-jockey.png',
         imageAlt: 'Disc jockey illustration representing music production and audio software',
     },
     {
-        title: 'Creative Writing & Novel Development',
+        title: 'Creative Writing',
         subtitle: 'Literary & Creative Interest',
-        description: 'Reading literary works and writing poems, short stories, and novels through independent study—connecting storytelling with structured worldbuilding in Novel Book Maker.',
+        description: 'Reading literary works and writing poems, short stories, and novels through independent study and mental visualizations, inspiring me to develop the Novel Book Maker.',
         iconClass: 'fa-solid fa-feather-pointed',
         imageSrc: '/images/novelist.png',
         imageAlt: 'Novelist illustration representing creative writing and worldbuilding',
