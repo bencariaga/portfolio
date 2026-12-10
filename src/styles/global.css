@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './media-queries.css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
     font-family: 'Optimistic Display';
     src: url('../fonts/Optimistic_Display_W_Bd.woff2') format('woff2');
@@ -83,13 +85,10 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    color-scheme: dark;
 }
 
 body {
     font-family: var(--font-text);
-    background-color: var(--color-space-950);
-    color: #e2e8f0;
     overflow-x: hidden;
 }
 
@@ -114,18 +113,18 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-/* Subtle static starfield */
+/* Subtle static starfield with improved dark-mode visibility */
 .starfield-bg {
     background-image:
-        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 28% 42%, rgba(34, 211, 238, 0.65) 50%, transparent 100%),
-        radial-gradient(1px 1px at 46% 14%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 67% 31%, rgba(236, 72, 153, 0.55) 50%, transparent 100%),
-        radial-gradient(1px 1px at 84% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
-        radial-gradient(1px 1px at 19% 73%, rgba(168, 85, 247, 0.65) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 54% 68%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-        radial-gradient(1px 1px at 79% 81%, rgba(34, 211, 238, 0.6) 50%, transparent 100%),
-        radial-gradient(1px 1px at 92% 57%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.92) 50%, transparent 100%),
+        radial-gradient(2px 2px at 28% 42%, rgba(34, 211, 238, 0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 46% 14%, rgba(255, 255, 255, 0.82) 50%, transparent 100%),
+        radial-gradient(2px 2px at 67% 31%, rgba(236, 72, 153, 0.78) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 22%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 19% 73%, rgba(168, 85, 247, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 54% 68%, rgba(255, 255, 255, 0.78) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 79% 81%, rgba(34, 211, 238, 0.82) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 92% 57%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
     background-size: 550px 550px;
 }
 
@@ -137,27 +136,28 @@ select:focus-visible {
     background-size: 48px 48px;
 }
 
-/* Astronaut gentle float */
-@keyframes astronaut-float {
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+/* Scroll-driven section reveal */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.animate-astronaut {
-    animation: astronaut-float 6s ease-in-out infinite;
+.reveal-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
-    .animate-astronaut {
-        animation: none;
+    .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
     *,
     *::before,

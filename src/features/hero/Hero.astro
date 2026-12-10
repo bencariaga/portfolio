@@ -1,0 +1,136 @@
+---
+import { socialLinks } from '../../data/navigation';
+import TechStackCard from '../tech-stack/TechStackCard.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section id="about" class="relative pt-6 sm:pt-10">
+    <!-- Subtle synthwave grid backdrop behind hero -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 rounded-3xl synth-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" aria-hidden="true"></div>
+
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left: Identity & Value Proposition -->
+        <div class="space-y-6 lg:col-span-7">
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-500/30 bg-white/80 px-3.5 py-1.5 font-mono text-xs text-cyan-700 dark:border-cyan-400/30 dark:bg-space-900/80 dark:text-cyan-300">
+                <span class="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_#22d3ee] dark:bg-cyan-400" aria-hidden="true"></span>
+                <span>GENERAL SANTOS CITY, SOUTH COTABATO, PH</span>
+                <span class="text-slate-400 dark:text-slate-500" aria-hidden="true">·</span>
+                <span class="text-fuchsia-600 dark:text-fuchsia-300">OPEN TO REMOTE &amp; ONSITE</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5">
+                <img
+                    src={`${baseUrl}/images/benhur-cariaga.png`}
+                    alt="Benhur L. Cariaga in business attire"
+                    class="h-20 w-20 shrink-0 rounded-2xl border border-cyan-500/40 object-cover shadow-md sm:h-24 sm:w-24 dark:border-cyan-400/40 dark:shadow-[0_0_20px_rgba(34,211,238,0.2)]"
+                    loading="eager"
+                />
+                <div class="space-y-1.5">
+                    <p class="font-mono text-xs uppercase tracking-widest text-purple-600 sm:text-sm dark:text-purple-300">
+                        Junior Full-Stack Web Developer
+                    </p>
+                    <h1 class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+                        Benhur L. Cariaga
+                    </h1>
+                    <p class="font-mono text-xs font-medium text-cyan-700 sm:text-sm dark:text-cyan-300">
+                        PHP · Laravel · TALL Stack · Relational Databases
+                    </p>
+                </div>
+            </div>
+
+            <p class="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                I build practical, database-driven web applications that digitize records, support administrative workflows, and simplify repetitive operations.
+            </p>
+
+            <!-- Primary Actions -->
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+                <a
+                    href="#projects"
+                    class="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all hover:bg-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.45)]"
+                >
+                    <span>Featured Projects</span>
+                    <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
+                </a>
+
+                <a
+                    href="#contact"
+                    class="inline-flex items-center gap-2 rounded-lg border border-fuchsia-500/40 bg-white/80 px-5 py-3 text-sm font-semibold text-fuchsia-700 transition-colors hover:border-fuchsia-500 hover:bg-fuchsia-50 dark:border-fuchsia-400/40 dark:bg-space-900/80 dark:text-fuchsia-200 dark:hover:border-fuchsia-400 dark:hover:bg-space-800 dark:hover:text-white"
+                >
+                    <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+                    <span>Contact Me</span>
+                </a>
+
+                <div class="flex items-center gap-2 sm:ml-2">
+                    {
+                        socialLinks.map((social) => (
+                            <a
+                                href={social.href}
+                                target={social.href.startsWith('http') ? '_blank' : undefined}
+                                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                aria-label={social.name}
+                                class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500 hover:text-cyan-600 dark:border-slate-700/80 dark:bg-space-900/80 dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
+                            >
+                                <i class={social.iconClass} aria-hidden="true" />
+                            </a>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Interactive Tech Stack Showcase -->
+        <div class="relative flex items-center justify-center lg:col-span-5">
+            <TechStackCard />
+        </div>
+    </div>
+
+    <!-- Personal Storytelling & Three Aspirations -->
+    <div class="mt-14 grid gap-8 rounded-2xl border border-slate-200 bg-white/80 p-6 backdrop-blur-sm lg:grid-cols-12 lg:items-center lg:p-8 dark:border-purple-500/20 dark:bg-space-900/65">
+        <div class="flex flex-col items-center gap-6 lg:col-span-6">
+            <img
+                src={`${baseUrl}/images/benhur-cariaga-casual-portrait.jpg`}
+                alt="Benhur Cariaga casual portrait"
+                class="aspect-[3/4] w-full max-w-[420px] rounded-2xl border border-purple-400/30 object-cover shadow-lg sm:h-[560px] sm:w-[420px]"
+                loading="lazy"
+            />
+        </div>
+
+        <div class="space-y-6 lg:col-span-6">
+            <div class="space-y-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-300">
+                    About Me
+                </p>
+                <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                    I am a BSIT graduate who builds practical web applications using knowledge from college, independent learning, and personal experimentation. I welcome constructive criticism and opportunities to keep improving.
+                </p>
+            </div>
+
+            <div class="grid gap-4">
+                <div class="rounded-xl border border-cyan-500/30 bg-slate-50 p-4 dark:border-cyan-400/30 dark:bg-space-950/75">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Primary Direction</span>
+                    <h2 class="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">Web Developer</h2>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        Specializing in PHP, Laravel, and full-stack web apps that solve everyday recordkeeping and workflow problems.
+                    </p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-space-950/60">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-300">Creative &amp; Technical</span>
+                    <h2 class="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">Music Producer</h2>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        Beginner remix/mashup creator using Audacity since 2019—inspiring my Needle DAW interface exploration.
+                    </p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-space-950/60">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-purple-600 dark:text-purple-300">Literary &amp; Creative</span>
+                    <h2 class="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">Novelist</h2>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        Writing poems, short stories, and novels through independent study—connected to Novel Book Maker.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

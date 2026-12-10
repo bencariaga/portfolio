@@ -1,0 +1,60 @@
+---
+import { techStackItems } from './techStack';
+---
+
+<div class="w-full max-w-sm rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-lg backdrop-blur-sm dark:border-purple-500/25 dark:bg-space-900/75 dark:shadow-[0_0_28px_rgba(34,211,238,0.08)]">
+    <div class="mb-2.5 flex items-center justify-between">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">
+            Technology Showcase
+        </span>
+        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+            Hover or focus
+        </span>
+    </div>
+
+    <!-- 5 rows x 4 columns -->
+    <div class="grid grid-cols-4 gap-2" role="list" aria-label="Technologies">
+        {
+            techStackItems.map((tech, index) => {
+                const col = index % 4;
+                const posClass =
+                    col === 0
+                        ? 'left-0'
+                        : col === 3
+                          ? 'right-0'
+                          : 'left-1/2 -translate-x-1/2';
+
+                return (
+                    <div class="group relative" role="listitem">
+                        <button
+                            type="button"
+                            class="flex aspect-square w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 transition-all hover:border-cyan-500 hover:bg-slate-100 focus-visible:border-cyan-500 focus-visible:bg-slate-100 dark:border-slate-800 dark:bg-space-950/80 dark:hover:border-cyan-400/60 dark:hover:bg-space-800 dark:focus-visible:border-cyan-400 dark:focus-visible:bg-space-800"
+                            aria-label={`${tech.name}: ${tech.description}`}
+                        >
+                            <img
+                                src={tech.iconUrl}
+                                alt={tech.name}
+                                class={`h-7 w-7 object-contain transition-transform duration-200 group-hover:scale-110 ${tech.invertOnDark ? 'dark:invert' : ''}`}
+                                loading="lazy"
+                                onerror="this.style.display='none'"
+                            />
+                        </button>
+
+                        <!-- Speech-bubble tooltip -->
+                        <div
+                            role="tooltip"
+                            class={`pointer-events-none absolute bottom-full z-40 mb-2 w-52 rounded-xl border border-cyan-500/40 bg-white/95 p-2.5 text-left opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 dark:border-cyan-400/40 dark:bg-space-950/95 dark:shadow-[0_8px_24px_rgba(0,0,0,0.65)] ${posClass}`}
+                        >
+                            <p class="font-mono text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
+                                {tech.name}
+                            </p>
+                            <p class="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+                                {tech.description}
+                            </p>
+                        </div>
+                    </div>
+                );
+            })
+        }
+    </div>
+</div>

@@ -15,7 +15,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,11 +37,26 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         <meta property="og:image" content={`${baseUrl}/images/benhur-cariaga.png`} />
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <script is:inline>
+            (function () {
+                const applyTheme = () => {
+                    try {
+                        const stored = localStorage.getItem('theme');
+                        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                        const isDark = stored === 'dark' || (!stored && prefersDark);
+                        document.documentElement.classList.toggle('dark', isDark);
+                        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                    } catch (_) {}
+                };
+                applyTheme();
+                document.addEventListener('astro:after-swap', applyTheme);
+            })();
+        </script>
     </head>
 
-    <body class="bg-space-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-        <!-- Skip link for keyboard accessibility -->
-        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-cyan-500 focus:px-4 focus:py-2 focus:font-medium focus:text-slate-950 focus:shadow-lg focus:outline-none">
+    <body class="bg-slate-50 text-slate-800 antialiased transition-colors duration-200 selection:bg-cyan-500/30 selection:text-cyan-900 dark:bg-space-950 dark:text-slate-200 dark:selection:text-cyan-200">
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-medium focus:text-slate-950 focus:shadow-lg focus:outline-none">
             Skip to main content
         </a>
         <slot />
