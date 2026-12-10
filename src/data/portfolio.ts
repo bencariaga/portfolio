@@ -408,15 +408,15 @@ export const secondaryInterests: Interest[] = [
     },
     {
         title: 'Music Production',
-        subtitle: 'Creative & Technical Interest',
-        description: 'Listening to favorite tracks from the mid-2010s, experimenting with amateur remixes and mashups, and learning Audacity since 2019, inspiring me to develop the Needle DAW.',
+        subtitle: 'Creative Interest',
+        description: 'Listening to favorite tracks from the mid-2010s, experimenting with amateur remixes and mashups, and learning Audacity since 2021, inspiring me to develop the Needle DAW.',
         iconClass: 'fa-solid fa-wave-square',
         imageSrc: '/images/disc-jockey.png',
         imageAlt: 'Disc jockey illustration representing music production and audio software',
     },
     {
         title: 'Creative Writing',
-        subtitle: 'Literary & Creative Interest',
+        subtitle: 'Creative Interest',
         description: 'Reading literary works and writing poems, short stories, and novels through independent study and mental visualizations, inspiring me to develop the Novel Book Maker.',
         iconClass: 'fa-solid fa-feather-pointed',
         imageSrc: '/images/novelist.png',
