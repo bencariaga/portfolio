@@ -87,7 +87,7 @@ const aspirations = [
 
         <!-- Right: Interactive Tech Stack Showcase -->
         <div class="relative flex items-center justify-center lg:col-span-5">
-            <div class="bg-space-900/75 w-full min-w-0 max-w-md rounded-2xl border border-purple-500/25 p-4 shadow-[0_0_28px_rgba(34,211,238,0.08)] backdrop-blur-sm sm:p-5">
+            <div class="bg-space-900/75 w-full max-w-md min-w-0 rounded-2xl border border-purple-500/25 p-4 shadow-[0_0_28px_rgba(34,211,238,0.08)] backdrop-blur-sm sm:p-5">
                 <div class="mb-2.5 flex items-center justify-between">
                     <span class="font-mono text-sm tracking-widest text-cyan-300 uppercase">My Tech Stack</span>
                 </div>
@@ -96,17 +96,17 @@ const aspirations = [
                 <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" role="list" aria-label="Technologies">
                     {
                         techStackItems.map((tech, index) => (
-                                <div class="group relative" role="listitem">
-                                    <button type="button" class="bg-space-950/80 hover:bg-space-800 focus-visible:bg-space-800 flex aspect-square w-full items-center justify-center rounded-xl border border-slate-800 p-2 hover:border-cyan-400/60 focus-visible:border-cyan-400" aria-label={`${tech.name}: ${tech.description}`}>
-                                        <img src={tech.iconUrl} alt={tech.name} class={`tech-stack-icon h-10 w-10 object-contain ${tech.invertOnDark ? 'invert-in-dark' : ''}`} loading="lazy" onerror="this.style.display='none'" />
-                                    </button>
+                            <div class="group relative" role="listitem">
+                                <button type="button" class="bg-space-950/80 hover:bg-space-800 focus-visible:bg-space-800 flex aspect-square w-full items-center justify-center rounded-xl border border-slate-800 p-2 hover:border-cyan-400/60 focus-visible:border-cyan-400" aria-label={`${tech.name}: ${tech.description}`}>
+                                    <img src={tech.iconUrl} alt={tech.name} class={`tech-stack-icon h-10 w-10 object-contain ${tech.invertOnDark ? 'invert-in-dark' : ''}`} loading="lazy" onerror="this.style.display='none'" />
+                                </button>
 
-                                    <div role="tooltip" class={`bg-space-950/95 pointer-events-none absolute bottom-full z-40 mb-2.5 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-cyan-400/40 p-2.5 text-left opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] group-focus-within:opacity-100 group-hover:opacity-100 ${tooltipPositionClasses[index % tooltipPositionClasses.length]}`}>
-                                        <p class="font-mono text-[11px] font-semibold text-cyan-300">{tech.name}</p>
-                                        <p class="mt-0.5 text-[11px] leading-snug text-slate-300">{tech.description}</p>
-                                    </div>
+                                <div role="tooltip" class={`bg-space-950/95 pointer-events-none absolute bottom-full z-40 mb-2.5 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-cyan-400/40 p-2.5 text-left opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] group-focus-within:opacity-100 group-hover:opacity-100 ${tooltipPositionClasses[index % tooltipPositionClasses.length]}`}>
+                                    <p class="font-mono text-[11px] font-semibold text-cyan-300">{tech.name}</p>
+                                    <p class="mt-0.5 text-[11px] leading-snug text-slate-300">{tech.description}</p>
                                 </div>
-                            ))
+                            </div>
+                        ))
                     }
                 </div>
             </div>
@@ -119,7 +119,7 @@ const aspirations = [
             <img src={`${baseUrl}/images/benhur-cariaga-casual-portrait.jpg`} alt="Benhur Cariaga casual portrait" class="aspect-[3/4] w-full max-w-[420px] rounded-2xl border border-purple-400/30 object-cover shadow-lg" loading="lazy" />
         </div>
 
-        <div class="space-y-6 lg:col-span-6 lg:mr-8">
+        <div class="space-y-6 lg:col-span-6">
             <div class="space-y-2">
                 <p class="font-mono text-sm tracking-widest text-cyan-300 uppercase">About Me</p>
                 <p class="text-base leading-relaxed text-slate-300">I am a BSIT graduate who builds practical web applications using knowledge from college, independent learning, and personal experimentation. I welcome constructive criticism and opportunities to keep improving.</p>
