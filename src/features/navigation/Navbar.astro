@@ -11,14 +11,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
             <a href={`${baseUrl}/`} class="group flex items-center" aria-label="Benhur L. Cariaga Home">
                 <img src={`${baseUrl}/images/benhur-cariaga-logo.png`} alt="Benhur L. Cariaga logo" class="h-11 w-11 object-contain" />
             </a>
-
-            <button data-theme-toggle type="button" aria-label="Toggle light and dark themes" class="bg-space-900/70 flex h-10 w-10 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
-                <i class="theme-icon-sun fa-solid fa-sun" aria-hidden="true"></i>
-                <i class="theme-icon-moon fa-solid fa-moon" aria-hidden="true"></i>
-            </button>
         </div>
 
-        <nav aria-label="Mobile" class="grid grid-cols-9 pb-2 md:hidden">
+        <nav aria-label="Mobile" class="grid grid-cols-5 gap-1 pb-2 md:hidden">
             {
                 navLinks.map((link) => (
                     <a href={link.href} aria-label={link.name} class="bg-space-900/70 flex h-11 min-w-0 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
@@ -33,6 +28,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                     </a>
                 ))
             }
+            <button data-theme-toggle type="button" aria-label="Toggle light and dark themes" class="bg-space-900/70 flex h-11 min-w-0 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
+                <i class="theme-icon-sun fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="theme-icon-moon fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
         </nav>
 
         <div class="hidden h-16 items-center justify-between md:flex">

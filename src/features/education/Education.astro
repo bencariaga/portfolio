@@ -4,7 +4,7 @@ import { credentials, education, leadership } from './data';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section id="education" data-reveal class="space-y-10">
+<section id="education" class="space-y-10">
     <div class="space-y-3 border-b border-purple-500/20 pb-6">
         <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Education &amp; Credentials</h2>
         <p class="max-w-2xl text-base text-slate-300">Formal degree and national certification.</p>
@@ -15,10 +15,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="space-y-4 lg:col-span-7">
             <article class="bg-space-900/70 rounded-2xl border border-cyan-500/25 p-6 backdrop-blur-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
+                    <span class="font-text rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">
                         {education.education}
                     </span>
-                    <span class="font-mono text-xs text-slate-400">
+                    <span class="font-text text-xs font-semibold text-slate-400">
                         {education.period}
                     </span>
                 </div>
@@ -48,8 +48,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                     return (
                         <article class={`rounded-2xl border p-5 backdrop-blur-sm ${isCert ? 'bg-space-900/80 border-fuchsia-500/35' : 'bg-space-900/60 border-slate-800'}`}>
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${isCert ? 'border border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-300' : 'bg-space-950 border border-slate-700 text-slate-300'}`}>{cred.type}</span>
-                                <span class="font-mono text-xs text-slate-400">{cred.date}</span>
+                                <span class={`font-text rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${isCert ? 'border border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-300' : 'bg-space-950 border border-slate-700 text-slate-300'}`}>{cred.type}</span>
+                                <span class="font-text text-xs font-semibold text-slate-400">{cred.date}</span>
                             </div>
 
                             <h3 class="font-display mt-2.5 text-lg font-bold text-white">{cred.title}</h3>
@@ -63,8 +63,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
             <!-- Leadership positioned immediately after Seminar-related credentials -->
             <article class="bg-space-900/70 rounded-2xl border border-purple-500/20 p-6 backdrop-blur-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[11px] text-purple-300"> Leadership </span>
-                    <span class="font-mono text-xs text-slate-400">
+                    <span class="font-text rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-300"> Leadership </span>
+                    <span class="font-text text-xs font-semibold text-slate-400">
                         {leadership.period}
                     </span>
                 </div>
