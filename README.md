@@ -41,7 +41,7 @@ Personal portfolio website for **Benhur L. Cariaga**, a Junior Full-Stack Web De
 
 - **Working Light / Dark Theme:** Zero-flash script, system preference fallback, persistent choice via `localStorage`, and accessible toggle control.
 - **Accessibility (WCAG 2.2 AA aligned):** Semantic HTML5 landmarks (`<header>`, `<main>`, `<nav>`, `<aside>`, `<footer>`), keyboard navigation, skip-to-content link, high contrast ratios, visible `:focus-visible` rings, and descriptive alternative text for informative assets.
-- **Mobile Responsive:** Seamless responsive navigation drawer with Escape-key dismiss and automatic close on anchor click.
+- **Mobile Responsive:** A compact 5-column by 2-row navigation grid with direct section and social links.
 
 ---
 
@@ -86,8 +86,6 @@ portfolio/
 │       └── deploy.yml          # GitHub Pages automated deployment workflow
 ├── public/
 │   ├── favicon.ico
-│   ├── favicon.svg
-│   ├── fonts/                  # Self-hosted web fonts (WOFF2)
 │   └── images/                 # Project screenshots and authentic portrait
 ├── src/
 │   ├── features/
@@ -106,10 +104,10 @@ portfolio/
 │   ├── pages/
 │   │   ├── Home.astro          # Structured landing view
 │   │   └── index.astro         # Main entry point
-│   ├── scripts/                # Browser-side theme, navigation, and reveal behavior
+│   ├── scripts/                # Browser-side theme behavior
+│   ├── fonts/                  # Self-hosted web fonts (WOFF2)
 │   └── styles/
-│       ├── global.css          # Design tokens, font faces, scrollbars, focus rings
-│       └── media-queries.css   # Layout safety resets
+│       └── global.css          # Design tokens, font faces, layout resets, and focus rings
 ├── astro.config.mjs            # Astro configuration with site & base path (/portfolio)
 ├── package.json
 └── tsconfig.json

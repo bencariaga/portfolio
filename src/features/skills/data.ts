@@ -71,8 +71,8 @@ export const skillGroups: SkillGroup[] = [
             { name: 'JavaScript', iconUrl: 'https://api.iconify.design/logos/javascript.svg' },
             { name: 'Tailwind CSS', highlight: true, iconUrl: 'https://api.iconify.design/logos/tailwindcss-icon.svg' },
             { name: 'Alpine.js', highlight: true, iconUrl: 'https://api.iconify.design/simple-icons/alpinedotjs.svg?color=%238bc0d0' },
-            { name: 'Bootstrap', iconUrl: 'https://api.iconify.design/logos/bootstrap.svg' },
-            { name: 'Astro.js', iconUrl: 'https://api.iconify.design/logos/astro-icon.svg', invertOnDark: true },
+            { name: 'Bootstrap', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/bootstrap/bootstrap-original.svg' },
+            { name: 'Astro.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/astro/astro-original.svg', invertOnDark: true },
         ],
     },
     {

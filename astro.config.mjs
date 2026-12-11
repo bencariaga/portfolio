@@ -13,12 +13,4 @@ export default defineConfig({
         port: 3000,
         host: true,
     },
-    image: {
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'images.credly.com',
-            },
-        ],
-    },
 });

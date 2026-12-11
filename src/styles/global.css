@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import './media-queries.css';
 
 @font-face {
     font-family: 'Optimistic Display';
@@ -81,6 +80,7 @@
 }
 
 html {
+    max-width: 100%;
     scroll-padding-top: 6.5rem;
     color-scheme: dark;
 }
@@ -92,10 +92,42 @@ html {
 }
 
 body {
+    max-width: 100%;
     font-family: var(--font-text);
     background-color: var(--color-space-950);
     color: #e2e8f0;
     overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+pre,
+code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    overflow-wrap: break-word;
 }
 
 h1,
