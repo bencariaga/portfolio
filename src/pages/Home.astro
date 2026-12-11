@@ -1,18 +1,18 @@
 ---
 import Contact from '../features/contact/Contact.astro';
 import Education from '../features/education/Education.astro';
+import Footer from '../features/footer/Footer.astro';
 import Hero from '../features/hero/Hero.astro';
 import Interests from '../features/interests/Interests.astro';
+import Navbar from '../features/navigation/Navbar.astro';
 import Projects from '../features/projects/Projects.astro';
-import Skills from '../features/tech-stack/Skills.astro';
-import Footer from '../shared/components/Footer.astro';
-import Navbar from '../shared/components/Navbar.astro';
+import Skills from '../features/skills/Skills.astro';
 ---
 
-<div class="relative min-h-screen bg-slate-50 text-slate-800 transition-colors duration-200 dark:bg-space-950 dark:text-slate-200">
+<div class="relative min-h-screen bg-space-950 text-slate-200">
     <!-- Atmospheric space background -->
-    <div class="pointer-events-none fixed inset-0 z-0 starfield-bg opacity-15 dark:opacity-80" aria-hidden="true"></div>
-    <div class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.1),transparent_50%)]" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-0 starfield-bg opacity-65" aria-hidden="true"></div>
+    <div class="body-atmosphere pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.1),transparent_50%)]" aria-hidden="true"></div>
 
     <div class="relative z-10">
         <Navbar />
@@ -29,10 +29,3 @@ import Navbar from '../shared/components/Navbar.astro';
         <Footer />
     </div>
 </div>
-
-<script>
-    import { initScrollReveal } from '../scripts/scrollReveal';
-
-    initScrollReveal();
-    document.addEventListener('astro:page-load', initScrollReveal);
-</script>

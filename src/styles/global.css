@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import './media-queries.css';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @font-face {
     font-family: 'Optimistic Display';
     src: url('../fonts/Optimistic_Display_W_Bd.woff2') format('woff2');
@@ -83,13 +81,15 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    color-scheme: dark;
 }
 
 body {
     font-family: var(--font-text);
-    overflow-x: hidden;
+    background-color: var(--color-space-950);
+    color: #e2e8f0;
+    overflow-x: clip;
 }
 
 h1,
@@ -113,18 +113,18 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-/* Subtle static starfield with improved dark-mode visibility */
+/* Subtle static starfield */
 .starfield-bg {
     background-image:
-        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.92) 50%, transparent 100%),
-        radial-gradient(2px 2px at 28% 42%, rgba(34, 211, 238, 0.85) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 46% 14%, rgba(255, 255, 255, 0.82) 50%, transparent 100%),
-        radial-gradient(2px 2px at 67% 31%, rgba(236, 72, 153, 0.78) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 84% 22%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 19% 73%, rgba(168, 85, 247, 0.85) 50%, transparent 100%),
-        radial-gradient(2px 2px at 54% 68%, rgba(255, 255, 255, 0.78) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 79% 81%, rgba(34, 211, 238, 0.82) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 92% 57%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(34, 211, 238, 0.78) 50%, transparent 100%),
+        radial-gradient(1px 1px at 46% 14%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 31%, rgba(236, 72, 153, 0.68) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 22%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 73%, rgba(168, 85, 247, 0.78) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 54% 68%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 81%, rgba(34, 211, 238, 0.75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 57%, rgba(255, 255, 255, 0.88) 50%, transparent 100%);
     background-size: 550px 550px;
 }
 
@@ -136,32 +136,116 @@ select:focus-visible {
     background-size: 48px 48px;
 }
 
-/* Scroll-driven section reveal */
-.reveal-section {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+.theme-icon-sun,
+.theme-icon-moon {
+    display: none;
 }
 
-.reveal-section.is-visible {
+html[data-theme='dark'] .theme-icon-sun,
+html[data-theme='light'] .theme-icon-moon {
+    display: inline-block;
+}
+
+html[data-theme='light'] {
+    color-scheme: light;
+    --color-space-950: #e8e3df;
+    --color-space-900: #dcd5d1;
+    --color-space-800: #d1c9c7;
+    --color-space-700: #c1b6bb;
+    --color-neon-cyan: #087e91;
+    --color-neon-magenta: #ae4769;
+    --color-neon-purple: #73529a;
+    --color-neon-blue: #386897;
+    --color-white: #241b20;
+    --color-slate-50: #30272c;
+    --color-slate-100: #3a3036;
+    --color-slate-200: #463a40;
+    --color-slate-300: #584a51;
+    --color-slate-400: #6d5f66;
+    --color-slate-500: #85767d;
+    --color-slate-600: #9c8d93;
+    --color-slate-700: #b2a3a9;
+    --color-slate-800: #c9bec0;
+    --color-slate-900: #ddd4d3;
+    --color-slate-950: #1a110d;
+    --color-cyan-200: #176876;
+    --color-cyan-300: #0c7487;
+    --color-cyan-400: #087e91;
+    --color-cyan-500: #148ea0;
+    --color-cyan-600: #0e7181;
+    --color-fuchsia-200: #8f3155;
+    --color-fuchsia-300: #a13d61;
+    --color-fuchsia-400: #ae4769;
+    --color-fuchsia-500: #c35a7b;
+    --color-fuchsia-600: #a54063;
+    --color-purple-300: #665085;
+    --color-purple-400: #73529a;
+    --color-purple-500: #8266a1;
+}
+
+html[data-theme='light'] .starfield-bg {
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(53, 38, 63, 0.22) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(8, 126, 145, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 46% 14%, rgba(53, 38, 63, 0.18) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 31%, rgba(174, 71, 105, 0.2) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 22%, rgba(53, 38, 63, 0.24) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 73%, rgba(115, 82, 154, 0.22) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 54% 68%, rgba(53, 38, 63, 0.18) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 81%, rgba(8, 126, 145, 0.2) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 57%, rgba(53, 38, 63, 0.22) 50%, transparent 100%);
+}
+
+html[data-theme='light'] .body-atmosphere {
+    background-image:
+        radial-gradient(ellipse at top right, rgba(168, 85, 247, 0.14), transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(34, 211, 238, 0.14), transparent 50%);
+}
+
+html[data-theme='dark'] .invert-in-dark {
+    filter: invert(1);
+}
+
+html.scroll-reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateX(var(--reveal-distance, 1.25rem));
+    transition:
+        opacity var(--reveal-duration, 480ms) ease,
+        transform var(--reveal-duration, 480ms) cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+html.scroll-reveal-ready [data-reveal].is-revealed {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+}
+
+html.scroll-reveal-ready [data-reveal].is-revealed.is-exiting {
+    opacity: 0;
+    transform: translateX(var(--reveal-distance, 1.25rem));
+}
+
+@media (max-width: 639px) {
+    html.scroll-reveal-ready [data-reveal] {
+        --reveal-distance: 0.75rem;
+        --reveal-duration: 320ms;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    html.scroll-reveal-ready [data-reveal] {
+        --reveal-distance: 1rem;
+        --reveal-duration: 400ms;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
-    .reveal-section {
+
+    html.scroll-reveal-ready [data-reveal] {
         opacity: 1;
         transform: none;
         transition: none;
-    }
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
     }
 }

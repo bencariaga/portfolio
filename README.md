@@ -90,22 +90,23 @@ portfolio/
 │   ├── fonts/                  # Self-hosted web fonts (WOFF2)
 │   └── images/                 # Project screenshots and authentic portrait
 ├── src/
-│   ├── components/
-│   │   ├── Contact.astro       # Verified direct contact links & email
-│   │   ├── Education.astro     # BSIT degree status & TESDA NC II credential
-│   │   ├── Footer.astro        # Accessible footer navigation & copyright
-│   │   ├── Hero.astro          # Professional introduction & calls-to-action
-│   │   ├── Interests.astro     # Subdued secondary creative & systems interests
-│   │   ├── Navbar.astro        # Responsive header with theme toggle & mobile drawer
-│   │   ├── Projects.astro      # Featured projects with roles & verified tech stack
-│   │   └── Skills.astro        # Categorized skills matrix with core highlights
+│   ├── features/
+│   │   ├── contact/            # Contact section
+│   │   ├── education/          # Education section and data
+│   │   ├── footer/             # Site footer
+│   │   ├── hero/               # Hero, tech stack showcase, and data
+│   │   ├── interests/          # Interests section and data
+│   │   ├── navigation/         # Sticky navigation and link data
+│   │   ├── projects/           # Project cards and data
+│   │   └── skills/             # Skills section and data
 │   ├── data/
-│   │   └── portfolio.ts        # Single source-of-truth TypeScript definitions & data
+│   │   └── social-links.ts     # Shared social links
 │   ├── layouts/
 │   │   └── Layout.astro        # HTML head metadata, theme script, skip link
 │   ├── pages/
 │   │   ├── Home.astro          # Structured landing view
 │   │   └── index.astro         # Main entry point
+│   ├── scripts/                # Browser-side theme, navigation, and reveal behavior
 │   └── styles/
 │       ├── global.css          # Design tokens, font faces, scrollbars, focus rings
 │       └── media-queries.css   # Layout safety resets

@@ -1,51 +1,34 @@
 ---
-import { secondaryInterests } from './interests';
+import { secondaryInterests } from './data';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section id="interests" class="reveal-section space-y-10">
-    <div class="space-y-3 border-b border-slate-200 pb-6 dark:border-purple-500/20">
-        <h2 class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Secondary Interests &amp; Creative Pursuits
-        </h2>
-        <p class="max-w-2xl text-base text-slate-600 dark:text-slate-300">
-            Technical explorations and creative outlets that complement my primary focus on full-stack web development.
-        </p>
+<section id="interests" data-reveal class="space-y-10">
+    <div class="space-y-3 border-b border-purple-500/20 pb-6">
+        <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Secondary Interests</h2>
+        <p class="max-w-4xl text-base text-slate-300">Technical explorations and creative outlets that complement my primary focus on full-stack web development.</p>
     </div>
 
     <div class="grid gap-6 sm:grid-cols-2">
         {
             secondaryInterests.map((interest) => (
-                <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white/85 p-6 backdrop-blur-sm transition-colors hover:border-fuchsia-400/50 dark:border-purple-500/20 dark:bg-space-900/65 dark:hover:border-fuchsia-400/40">
+                <article data-reveal class="bg-space-900/65 flex flex-col justify-between rounded-2xl border border-purple-500/20 p-6 backdrop-blur-sm hover:border-fuchsia-400/40">
                     <div class="flex items-start gap-4">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/30 bg-fuchsia-50 text-fuchsia-700 dark:bg-space-800 dark:text-fuchsia-300">
+                        <span class="bg-space-800 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/30 text-fuchsia-300">
                             <i class={interest.iconClass} aria-hidden="true" />
                         </span>
                         <div class="space-y-1.5">
-                            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
-                                {interest.subtitle}
-                            </span>
-                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
-                                {interest.title}
-                            </h3>
-                            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                                {interest.description}
-                            </p>
+                            <span class="font-mono text-[11px] tracking-wider text-cyan-300 uppercase">{interest.subtitle}</span>
+                            <h3 class="font-display text-lg font-bold text-white">{interest.title}</h3>
+                            <p class="text-sm leading-relaxed text-slate-300">{interest.description}</p>
                         </div>
                     </div>
-                    {
-                        interest.imageSrc && (
-                            <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-space-950/60">
-                                <img
-                                    src={`${baseUrl}${interest.imageSrc}`}
-                                    alt={interest.imageAlt ?? interest.title}
-                                    class="h-40 w-full object-cover object-center"
-                                    loading="lazy"
-                                />
-                            </div>
-                        )
-                    }
+                    {interest.imageSrc && (
+                        <div class="bg-space-950/60 mt-4 overflow-hidden rounded-xl border border-slate-800">
+                            <img src={`${baseUrl}${interest.imageSrc}`} alt={interest.imageAlt ?? interest.title} class="h-40 w-full object-cover object-center" loading="lazy" />
+                        </div>
+                    )}
                 </article>
             ))
         }
