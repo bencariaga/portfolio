@@ -1,7 +1,7 @@
-const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
 const themeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
-if (toggle) {
+if (toggles.length > 0) {
     let hasSavedPreference = false;
 
     try {
@@ -13,7 +13,9 @@ if (toggle) {
 
     const applyTheme = (theme: 'light' | 'dark') => {
         document.documentElement.dataset.theme = theme;
-        toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        toggles.forEach((toggle) => {
+            toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        });
     };
 
     applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
@@ -26,15 +28,17 @@ if (toggle) {
         });
     }
 
-    toggle.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        hasSavedPreference = true;
-        applyTheme(nextTheme);
+    toggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            hasSavedPreference = true;
+            applyTheme(nextTheme);
 
-        try {
-            localStorage.setItem('portfolio-theme', nextTheme);
-        } catch (error) {
-            console.error('Unable to save the theme preference.', error);
-        }
+            try {
+                localStorage.setItem('portfolio-theme', nextTheme);
+            } catch (error) {
+                console.error('Unable to save the theme preference.', error);
+            }
+        });
     });
 }

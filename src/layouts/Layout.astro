@@ -6,10 +6,7 @@ interface Props {
     description?: string;
 }
 
-const {
-    title = 'Benhur L. Cariaga | Junior Full-Stack Web Developer',
-    description = 'Portfolio of Benhur L. Cariaga, a Junior Full-Stack Web Developer specializing in PHP, Laravel, PostgreSQL, MySQL, and Livewire based in General Santos City, Philippines.',
-} = Astro.props;
+const { title = 'Benhur L. Cariaga | Junior Full-Stack Web Developer', description = 'Portfolio of Benhur L. Cariaga, a Junior Full-Stack Web Developer specializing in PHP, Laravel, PostgreSQL, MySQL, and Livewire based in General Santos City, Philippines.' } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -61,16 +58,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <body class="bg-space-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         <!-- Skip link for keyboard accessibility -->
-        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-cyan-500 focus:px-4 focus:py-2 focus:font-medium focus:text-slate-950 focus:shadow-lg focus:outline-none">
-            Skip to main content
-        </a>
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-cyan-500 focus:px-4 focus:py-2 focus:font-medium focus:text-slate-950 focus:shadow-lg focus:outline-none"> Skip to main content </a>
         <slot />
     </body>
 </html>
 
 <script>
     import '../scripts/theme';
-    import '../scripts/navigation';
     import '../scripts/scroll-reveal';
 </script>
 

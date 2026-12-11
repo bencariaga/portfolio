@@ -6,6 +6,40 @@ export interface SkillItem {
     note?: string;
 }
 
+export interface TechStackItem {
+    name: string;
+    iconUrl: string;
+    description: string;
+    invertOnDark?: boolean;
+}
+
+export const techStackItems: TechStackItem[] = [
+    { name: 'JavaScript', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg', description: 'A scripting language for interactive browser features and application logic.' },
+    { name: 'TypeScript', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg', description: 'JavaScript with static types for safer, more maintainable applications.' },
+    { name: 'PHP', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/php/php-original.svg', description: 'A server-side language used for dynamic websites and backend applications.' },
+    { name: 'Bootstrap', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/bootstrap/bootstrap-original.svg', description: 'A responsive component and grid framework for web interfaces.' },
+    { name: 'MySQL', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/mysql/mysql-original.svg', description: 'A relational database for storing and querying structured application data.' },
+    { name: 'PostgreSQL', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg', description: 'A relational database with advanced data types and SQL capabilities.' },
+    { name: 'Tailwind', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/tailwindcss/tailwindcss-original.svg', description: 'A utility-first CSS framework for building responsive interfaces.' },
+    { name: 'Alpine.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/alpinejs/alpinejs-original.svg', description: 'A lightweight JavaScript framework for declarative browser interactions.' },
+    { name: 'Laravel', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/laravel/laravel-original.svg', description: 'A PHP framework for routing, database access, authentication, and web apps.' },
+    { name: 'Livewire', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/livewire/livewire-original.svg', description: 'A Laravel framework for server-driven, reactive interfaces.' },
+    { name: 'Docker', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg', description: 'A platform for packaging applications and their dependencies into containers.' },
+    { name: 'Render', iconUrl: 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/render.svg', description: 'A cloud platform for deploying web services and databases.', invertOnDark: true },
+    { name: 'Node.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nodejs/nodejs-original.svg', description: 'A JavaScript runtime for server-side programs and development tools.' },
+    { name: 'React.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg', description: 'A component library for building interactive user interfaces.' },
+    { name: 'Astro.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/astro/astro-original.svg', description: 'A web framework for fast, content-driven sites with minimal client JavaScript.', invertOnDark: true },
+    { name: 'Git', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/git/git-original.svg', description: 'A distributed version-control system for tracking source changes.' },
+    { name: 'GitHub', iconUrl: 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/github.svg', description: 'A platform for hosting repositories, reviews, and collaborative development.', invertOnDark: true },
+    { name: 'GitHub Pages', iconUrl: 'https://api.iconify.design/selfhst/git-pages.svg', description: 'A service for publishing static websites directly from GitHub repositories.' },
+    { name: 'Playwright', iconUrl: 'https://api.iconify.design/logos/playwright.svg', description: 'A browser automation framework for reliable end-to-end testing.' },
+    { name: 'Python', iconUrl: 'https://api.iconify.design/logos/python.svg', description: 'A general-purpose language for scripting, automation, and data processing.' },
+    { name: 'C', iconUrl: 'https://api.iconify.design/vscode-icons/file-type-c.svg', description: 'A procedural language for efficient systems and low-level software.' },
+    { name: 'C++', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/cplusplus/cplusplus-original.svg', description: 'A systems language with object-oriented and performance-focused features.' },
+    { name: 'Rust', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg', description: 'A systems language focused on memory safety and performance.', invertOnDark: true },
+    { name: 'Tauri', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/tauri/tauri-original.svg', description: 'A framework for lightweight desktop apps using web interfaces and Rust.' },
+];
+
 export interface SkillGroup {
     category: string;
     description: string;
