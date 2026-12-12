@@ -96,6 +96,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                             <img
                                 src={`${baseUrl}${project.imageSrc}`}
                                 alt={project.imageAlt}
+                                width={project.id === 'htcgsc-gorms' ? 1280 : 1920}
+                                height={project.id === 'htcgsc-gorms' ? 720 : 1080}
                                 class="h-auto w-full object-contain"
                                 loading="lazy"
                             />

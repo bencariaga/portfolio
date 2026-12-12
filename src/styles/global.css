@@ -99,6 +99,21 @@ body {
     overflow-x: clip;
 }
 
+/* Active navigation link states (desktop & mobile) */
+header nav[aria-label='Primary'] a[data-active='true'] {
+    color: var(--color-neon-cyan);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+header nav[aria-label='Mobile'] a[data-active='true'] {
+    border-color: rgb(34 211 238 / 0.7);
+    background-color: rgb(34 211 238 / 0.12);
+    color: var(--color-neon-cyan);
+}
+
 *,
 *::before,
 *::after {

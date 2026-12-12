@@ -26,7 +26,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                     </div>
                     {interest.imageSrc && (
                         <div class="bg-space-950/60 mt-4 overflow-hidden rounded-xl border border-slate-800">
-                            <img src={`${baseUrl}${interest.imageSrc}`} alt={interest.imageAlt ?? interest.title} class="h-40 w-full object-cover object-center" loading="lazy" />
+                            <img src={`${baseUrl}${interest.imageSrc}`} alt={interest.imageAlt ?? interest.title} width="1672" height="941" class="h-40 w-full object-cover object-center" loading="lazy" />
                         </div>
                     )}
                 </article>
