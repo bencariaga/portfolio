@@ -42,17 +42,19 @@ const aspirations = [
 
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <!-- Left: Identity & Value Proposition -->
-        <div class="space-y-6 lg:col-span-7">
-            <div class="bg-space-900/80 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-400/30 px-3.5 py-1.5 font-mono text-xs text-cyan-300">
-                <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" aria-hidden="true"></span>
-                <span>GENERAL SANTOS CITY, SOUTH COTABATO, PH</span>
-                <span class="text-slate-500" aria-hidden="true">·</span>
+        <div class="flex flex-col items-center space-y-6 text-center lg:col-span-7 lg:items-start lg:text-left">
+            <div class="bg-space-900/80 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-cyan-400/30 px-3.5 py-2 text-center font-mono text-xs text-cyan-300 sm:rounded-full sm:py-1.5 lg:justify-start lg:text-left">
+                <span class="inline-flex items-center gap-2">
+                    <span class="h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" aria-hidden="true"></span>
+                    <span>GENERAL SANTOS CITY, SOUTH COTABATO, PH</span>
+                </span>
+                <span class="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
                 <span class="text-fuchsia-300">OPEN TO REMOTE &amp; ONSITE</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-5">
+            <div class="flex flex-col items-center gap-5 sm:flex-row sm:justify-center lg:justify-start">
                 <img src={`${baseUrl}/images/benhur-cariaga.png`} alt="Benhur L. Cariaga in business attire" class="h-30 w-30 shrink-0 rounded-2xl border border-cyan-400/40 object-cover shadow-[0_0_20px_rgba(34,211,238,0.2)]" loading="eager" />
-                <div class="space-y-2">
+                <div class="min-w-0 space-y-2">
                     <p class="font-mono text-xs tracking-widest text-purple-300 uppercase sm:text-sm">Junior Full-Stack Web Developer</p>
                     <h1 class="font-display pb-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">Benhur L. Cariaga</h1>
                     <p class="font-mono text-xs font-medium text-cyan-300 sm:text-sm">PHP · Laravel · TALL Stack · Relational Databases</p>
@@ -62,7 +64,7 @@ const aspirations = [
             <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">I build practical, database-driven web applications that digitize records, support administrative workflows, and simplify repetitive operations.</p>
 
             <!-- Primary Actions -->
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                 <a href="#projects" class="inline-flex h-11 items-center gap-2 rounded-lg bg-blue-500 p-4 text-sm font-semibold text-[#ffffff] shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:bg-blue-600 hover:shadow-[0_0_25px_rgba(34,211,238,0.45)] dark:hover:bg-blue-400">
                     <span>Featured Projects</span>
                     <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
@@ -73,10 +75,10 @@ const aspirations = [
                     <span>Contact Me</span>
                 </a>
 
-                <div class="flex items-center gap-2 sm:ml-2">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:ml-2">
                     {
                         socialLinks.map((social) => (
-                            <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/80 flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700/80 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300">
+                            <a href={social.href} data-email-link={social.name === 'Email' ? '' : undefined} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/80 flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700/80 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300">
                                 <i class={social.iconClass} aria-hidden="true" />
                             </a>
                         ))

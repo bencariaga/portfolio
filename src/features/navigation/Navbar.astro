@@ -7,13 +7,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <header class="bg-space-950/90 sticky top-0 z-40 border-b border-cyan-500/15 backdrop-blur-md">
     <div class="mx-auto max-w-6xl px-2 sm:px-6 lg:px-8">
-        <div class="flex h-12 items-center justify-between md:hidden">
+        <div class="hidden items-center justify-between">
             <a href={`${baseUrl}/`} class="group flex items-center" aria-label="Benhur L. Cariaga Home">
                 <img src={`${baseUrl}/images/benhur-cariaga-logo.png`} alt="Benhur L. Cariaga logo" class="h-11 w-11 object-contain" />
             </a>
         </div>
 
-        <nav aria-label="Mobile" class="grid grid-cols-5 gap-1 pb-2 md:hidden">
+        <nav aria-label="Mobile" class="grid grid-cols-5 gap-1 py-2 md:hidden">
             {
                 navLinks.map((link) => (
                     <a href={link.href} aria-label={link.name} class="bg-space-900/70 flex h-11 min-w-0 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
@@ -23,7 +23,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
             }
             {
                 socialLinks.map((social) => (
-                    <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/70 flex h-11 min-w-0 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
+                    <a href={social.href} data-email-link={social.name === 'Email' ? '' : undefined} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/70 flex h-11 min-w-0 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
                         <i class={social.iconClass} aria-hidden="true" />
                     </a>
                 ))
@@ -55,7 +55,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <div class="hidden items-center gap-2 sm:flex">
                     {
                         socialLinks.map((social) => (
-                            <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/70 flex h-10 w-10 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
+                            <a href={social.href} data-email-link={social.name === 'Email' ? '' : undefined} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.name} class="bg-space-900/70 flex h-10 w-10 items-center justify-center rounded-md border border-slate-700/70 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300">
                                 <i class={social.iconClass} aria-hidden="true" />
                             </a>
                         ))
