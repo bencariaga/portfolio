@@ -122,18 +122,18 @@ const aspirations = [
         </div>
 
         <div class="space-y-6 lg:col-span-6">
-            <div class="space-y-2">
+            <div class="space-y-2 w-[450px]">
                 <p class="font-mono text-sm tracking-widest text-cyan-300 uppercase">About Me</p>
-                <p class="text-base leading-relaxed text-slate-300">I am a BSIT graduate who builds practical web applications using knowledge from college, independent learning, and personal experimentation. I welcome constructive criticism and opportunities to keep improving.</p>
+                <p class="text-base leading-relaxed text-slate-200">I am a BSIT graduate who builds practical web applications using knowledge from college, independent learning, and personal experimentation. I welcome constructive criticism and opportunities to keep improving.</p>
             </div>
 
             <div class="grid gap-4">
                 {
                     aspirations.map((aspiration) => (
                         <div class={`rounded-xl border p-4 ${aspiration.primary ? 'bg-space-950/75 border-cyan-400/30' : 'bg-space-950/60 border-slate-800'}`}>
-                            <span class={`font-mono text-[12px] tracking-wider uppercase ${aspiration.labelColor}`}>{aspiration.label}</span>
-                            <h2 class="font-display mt-1 text-base font-bold text-white">{aspiration.title}</h2>
-                            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">{aspiration.description}</p>
+                            <span class={`font-mono text-[13px] tracking-wider uppercase ${aspiration.labelColor}`}>{aspiration.label}</span>
+                            <h2 class="font-display mt-1 text-lg font-bold text-white">{aspiration.title}</h2>
+                            <p class="mt-1.5 text-[15px] leading-relaxed text-slate-200">{aspiration.description}</p>
                         </div>
                     ))
                 }

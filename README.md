@@ -18,14 +18,24 @@ Personal portfolio website for **Benhur L. Cariaga**, a Junior Full-Stack Web De
 ## 📁 Featured Projects Highlighted
 
 1. **[HTCGSC Guidance Office Records Management System](https://github.com/bencariaga/htcgsc-gorms)**
-    - _Tech Stack:_ Laravel, Livewire, PHP, PostgreSQL, Tailwind CSS, Alpine.js, Render
-    - _Overview:_ Centralized administrative records management platform designed for the Guidance and Testing Center (GTC) at Holy Trinity College of General Santos City. Transitions physical student guidance records into structured digital workflows with role-based access control and OTP authentication.
-    - _Status:_ Academic system repository kept private to preserve student data privacy.
+    - _Tech Stack:_ Laravel, Livewire, Alpine.js, Tailwind CSS, PostgreSQL, Render
+    - _Overview:_ A full-stack web application built to centralize student guidance records, referrals, and appointment scheduling for Holy Trinity College of General Santos City’s Guidance and Testing Center. Integrates Google Forms via Google Apps Script, password and email/SMS OTP verification, automated appointment reminders, Excel/PDF reports, and audit logs.
+    - _Status:_ **Completed** (Technically deployed to Render during development/testing; not adopted in institutional production due to logistical issues.)
 
 2. **[AMPING Medical Assistance Monitoring and Notification System](https://github.com/bencariaga/amping-mamans)**
-    - _Tech Stack:_ Laravel, PHP, MySQL, Bootstrap, JavaScript
-    - _Overview:_ Public-service records management and status-notification application for the Auxiliaries and Medical Program for Individuals and Needy Generals (AMPING) in General Santos City.
-    - _Status:_ Beneficiary management repository protected for public health and privacy compliance.
+    - _Tech Stack:_ Laravel, JavaScript, Bootstrap, MySQL
+    - _Overview:_ A database-driven web application developed as an academic capstone project for General Santos City’s AMPING program. Digitizes applicant and patient records, automates assistance calculations, tracks budgets, generates printable Guarantee Letters, and sends one-way SMS updates via TextBee SMS API.
+    - _Status:_ **Completed** (Tested via dry run at the AMPING office; not deployed to production due to logistical issues.)
+
+3. **[Novel Book Maker](https://github.com/bencariaga/novel-book-maker)**
+    - _Tech Stack:_ Laravel, Livewire, Alpine.js, Tailwind CSS
+    - _Overview:_ A free, privacy-respecting web application for beginning novelists to plan stories, outline plots, and organize characters, settings, and timelines in one workspace.
+    - _Status:_ **In Development** (Active personal priority; core features are still being built.)
+
+4. **[Needle DAW](https://github.com/bencariaga/needle-daw)**
+    - _Tech Stack:_ TypeScript, Tailwind CSS, React, Tauri
+    - _Overview:_ An experimental desktop audio workstation concept aiming to pair the visual simplicity of an audio editor like Audacity with the capabilities of a DAW like FL Studio. Currently a UI prototype.
+    - _Status:_ **Experimental** (Paused in favor of Novel Book Maker; may resume after v1.0.0.)
 
 ---
 

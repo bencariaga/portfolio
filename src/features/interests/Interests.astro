@@ -19,9 +19,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                             <i class={interest.iconClass} aria-hidden="true" />
                         </span>
                         <div class="space-y-1.5">
-                            <span class="font-mono text-[11px] tracking-wider text-cyan-300 uppercase">{interest.subtitle}</span>
+                            <span class="font-mono text-xs tracking-wider text-cyan-300 uppercase">{interest.subtitle}</span>
                             <h3 class="font-display text-lg font-bold text-white">{interest.title}</h3>
-                            <p class="text-sm leading-relaxed text-slate-300">{interest.description}</p>
+                            <p class="text-sm leading-relaxed text-slate-200 sm:text-base">{interest.description}</p>
                         </div>
                     </div>
                     {interest.imageSrc && (
