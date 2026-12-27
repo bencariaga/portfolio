@@ -4,9 +4,9 @@ import { featuredProjects, type ProjectStatus } from './data';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const statusBadgeClasses: Record<ProjectStatus, string> = {
-    Completed: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
-    'In Development': 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200',
-    Experimental: 'border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-200',
+    Completed: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 [html[data-theme=light]_&]:border-emerald-700/40 [html[data-theme=light]_&]:bg-emerald-600/15 [html[data-theme=light]_&]:text-emerald-900',
+    'In Development': 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200 [html[data-theme=light]_&]:border-cyan-700/40 [html[data-theme=light]_&]:bg-cyan-600/15 [html[data-theme=light]_&]:text-cyan-900',
+    Experimental: 'border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-200 [html[data-theme=light]_&]:border-fuchsia-700/40 [html[data-theme=light]_&]:bg-fuchsia-600/15 [html[data-theme=light]_&]:text-fuchsia-900',
 };
 ---
 
@@ -29,7 +29,7 @@ const statusBadgeClasses: Record<ProjectStatus, string> = {
                         <div class="space-y-4">
                             <div class="space-y-2">
                                 <div class="flex flex-wrap items-center gap-3">
-                                    <h3 class="font-display text-xl font-bold text-white sm:text-3xl">
+                                    <h3 class="font-display text-2xl font-bold text-white sm:text-[28px]">
                                         {project.title}
                                     </h3>
                                     <span class={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs font-semibold ${statusBadgeClasses[project.status]}`}>
@@ -45,9 +45,9 @@ const statusBadgeClasses: Record<ProjectStatus, string> = {
                                 {project.description}
                             </p>
 
-                            <div class="rounded-lg border border-slate-800 bg-space-950/70 p-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-                                <span class="font-mono font-semibold uppercase tracking-wider text-cyan-300">Problem: </span>
-                                {project.problem}
+                            <div class="flex flex-col gap-2 rounded-lg border border-slate-800 bg-space-950/70 p-4 text-sm leading-relaxed text-slate-200 sm:flex-row sm:items-baseline sm:gap-4 sm:text-base">
+                                <span class="shrink-0 font-mono font-semibold uppercase tracking-wider text-cyan-300 sm:w-20">Problem:</span>
+                                <p class="min-w-0 flex-1">{project.problem}</p>
                             </div>
 
                             <ul class="grid gap-2 text-sm leading-relaxed text-slate-200 sm:grid-cols-2 sm:text-base">
@@ -67,7 +67,7 @@ const statusBadgeClasses: Record<ProjectStatus, string> = {
                             <div class="flex flex-wrap gap-2">
                                 {
                                     project.techStack.map((tech) => (
-                                        <span class="rounded-md border border-cyan-500/20 bg-space-800/90 px-2.5 py-1 font-mono text-xs text-cyan-200">
+                                        <span class="rounded-md border border-cyan-500/20 bg-space-800/90 px-2.5 py-1 font-mono font-semibold text-sm text-cyan-200">
                                             {tech}
                                         </span>
                                     ))
