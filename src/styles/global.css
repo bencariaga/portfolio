@@ -114,6 +114,12 @@ header nav[aria-label='Mobile'] a[data-active='true'] {
     color: var(--color-neon-cyan);
 }
 
+html[data-theme='light'] header nav[aria-label='Mobile'] a[data-active='true'] {
+    border-color: rgb(8 126 145 / 0.85);
+    background-color: rgb(8 145 178 / 0.24);
+    color: #065f70;
+}
+
 *,
 *::before,
 *::after {

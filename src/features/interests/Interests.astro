@@ -18,8 +18,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                         <span class="bg-space-800 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/30 text-fuchsia-300">
                             <i class={interest.iconClass} aria-hidden="true" />
                         </span>
-                        <div class="space-y-1.5">
-                            <span class="font-mono text-xs tracking-wider text-cyan-300 uppercase">{interest.subtitle}</span>
+                        <div class="min-w-0 space-y-1.5">
+                            <span class="font-mono text-[13px] font-semibold tracking-wider text-cyan-300 uppercase">{interest.subtitle}</span>
                             <h3 class="font-display text-lg font-bold text-white">{interest.title}</h3>
                             <p class="text-sm leading-relaxed text-slate-200 sm:text-sm">{interest.description}</p>
                         </div>

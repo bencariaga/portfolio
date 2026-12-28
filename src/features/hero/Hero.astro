@@ -36,7 +36,7 @@ const aspirations = [
 ];
 ---
 
-<section id="about" class="relative pt-6 sm:pt-10">
+<section id="about" class="relative pt-1 sm:pt-8">
     <!-- Subtle synthwave grid backdrop behind hero -->
     <div class="synth-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 rounded-3xl [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] opacity-40" aria-hidden="true"></div>
 
@@ -46,18 +46,18 @@ const aspirations = [
             <div class="bg-space-900/80 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-cyan-400/30 px-3.5 py-2 text-center font-mono text-xs text-cyan-300 sm:rounded-full sm:py-1.5 lg:justify-start lg:text-left">
                 <span class="inline-flex items-center gap-2">
                     <span class="h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" aria-hidden="true"></span>
-                    <span>GENERAL SANTOS CITY, SOUTH COTABATO, PH</span>
+                    <span class="font-semibold">GENERAL SANTOS CITY, SOUTH COTABATO, PH</span>
                 </span>
-                <span class="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
-                <span class="text-fuchsia-300">OPEN TO REMOTE &amp; ONSITE</span>
+                <span class="hidden text-slate-500 sm:inline font-bold" aria-hidden="true">·</span>
+                <span class="text-fuchsia-300 font-semibold">OPEN TO REMOTE &amp; ONSITE</span>
             </div>
 
             <div class="flex flex-col items-center gap-5 sm:flex-row sm:justify-center lg:justify-start">
                 <img src={`${baseUrl}/images/benhur-cariaga.png`} alt="Benhur L. Cariaga in business attire" class="h-30 w-30 shrink-0 rounded-2xl border border-cyan-400/40 object-cover shadow-[0_0_20px_rgba(34,211,238,0.2)]" loading="eager" />
                 <div class="min-w-0 space-y-2">
-                    <p class="font-mono text-xs tracking-widest text-purple-300 uppercase sm:text-sm">Junior Full-Stack Web Developer</p>
+                    <p class="font-mono text-sm font-semibold tracking-widest text-purple-300 uppercase sm:text-sm">Junior Full-Stack Web Developer</p>
                     <h1 class="font-display pb-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">Benhur L. Cariaga</h1>
-                    <p class="font-mono text-xs font-medium text-cyan-300 sm:text-sm">PHP · Laravel · TALL Stack · Relational Databases</p>
+                    <p class="font-mono text-[15px] font-semibold text-cyan-300 sm:text-sm">PHP · Laravel · TALL Stack · Relational Databases</p>
                 </div>
             </div>
 
@@ -91,7 +91,7 @@ const aspirations = [
         <div class="relative flex min-w-0 items-center justify-center lg:col-span-5">
             <div class="bg-space-900/75 w-full max-w-md min-w-0 rounded-2xl border border-purple-500/25 p-4 shadow-[0_0_28px_rgba(34,211,238,0.08)] backdrop-blur-sm sm:p-5">
                 <div class="mb-2.5 flex items-center justify-between">
-                    <span class="font-mono text-sm tracking-widest text-cyan-300 uppercase">My Tech Stack</span>
+                    <span class="font-mono text-sm font-semibold tracking-widest text-cyan-300 uppercase">My Tech Stack</span>
                 </div>
 
                 <!-- 4 rows x 6 columns -->
@@ -100,7 +100,7 @@ const aspirations = [
                         techStackItems.map((tech, index) => (
                             <div class="group relative" role="listitem">
                                 <button type="button" class="bg-space-950/80 hover:bg-space-800 focus-visible:bg-space-800 flex aspect-square w-full items-center justify-center rounded-xl border border-slate-800 p-2 hover:border-cyan-400/60 focus-visible:border-cyan-400" aria-label={`${tech.name}: ${tech.description}`}>
-                                    <img src={tech.iconUrl} alt={tech.name} width="40" height="40" class={`tech-stack-icon h-10 w-10 object-contain ${tech.invertOnDark ? 'invert-in-dark' : ''}`} loading="lazy" onerror="this.style.display='none'" />
+                                    <img src={tech.iconUrl} alt={tech.name} width="48" height="48" class={`tech-stack-icon h-14 w-14 object-contain sm:h-12 sm:w-12 lg:h-10 lg:w-10 ${tech.invertOnDark ? 'invert-in-dark' : ''}`} loading="lazy" onerror="this.style.display='none'" />
                                 </button>
 
                                 <div role="tooltip" class={`bg-space-950/95 pointer-events-none absolute bottom-full z-40 mb-2.5 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-cyan-400/40 p-2.5 text-left opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] group-focus-within:opacity-100 group-hover:opacity-100 ${tooltipPositionClasses[index % tooltipPositionClasses.length]}`}>
@@ -122,8 +122,8 @@ const aspirations = [
         </div>
 
         <div class="min-w-0 space-y-6 lg:col-span-6">
-            <div class="space-y-2 w-[450px]">
-                <p class="font-mono text-sm tracking-widest text-cyan-300 uppercase">About Me</p>
+            <div class="space-y-2 w-[91%]">
+                <p class="font-mono text-base font-semibold tracking-widest text-cyan-300 uppercase">About Me</p>
                 <p class="text-base leading-relaxed text-slate-200">I am a BSIT graduate who builds practical web applications using knowledge from college, independent learning, and personal experimentation. I welcome constructive criticism and opportunities to keep improving.</p>
             </div>
 
@@ -131,7 +131,7 @@ const aspirations = [
                 {
                     aspirations.map((aspiration) => (
                         <div class={`rounded-xl border p-4 ${aspiration.primary ? 'bg-space-950/75 border-cyan-400/30' : 'bg-space-950/60 border-slate-800'}`}>
-                            <span class={`font-mono text-[13px] tracking-wider uppercase ${aspiration.labelColor}`}>{aspiration.label}</span>
+                            <span class={`font-mono text-[13px] font-semibold tracking-wider uppercase ${aspiration.labelColor}`}>{aspiration.label}</span>
                             <h2 class="font-display mt-1 text-lg font-bold text-white">{aspiration.title}</h2>
                             <p class="mt-1.5 text-[15px] leading-relaxed text-slate-200">{aspiration.description}</p>
                         </div>
